@@ -203,7 +203,7 @@ input[type=range]{width:100%;height:40px;accent-color:var(--blue);background:tra
 .foot-count .fc-img{height:15px;vertical-align:middle;filter:invert(1) brightness(1.5);opacity:.9}
 .starter{display:flex;flex-direction:column;gap:14px}.starter[hidden]{display:none}
 .st-h{display:flex;flex-direction:column;gap:4px}.st-h b{font-size:20px;font-weight:800}.st-h span{font-size:15px;color:var(--muted)}
-#how{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.72);display:flex;align-items:flex-end}#how[hidden]{display:none}
+#how{position:absolute;inset:0;z-index:15;background:rgba(0,0,0,.72);display:flex;align-items:flex-end}#how[hidden]{display:none}
 #how .hp{width:100%;max-height:96%;overflow-y:auto;background:linear-gradient(#0d0f13,#08090b);border-top:1px solid var(--border-2);border-radius:20px 20px 0 0;padding:22px 16px max(20px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
 #how .r{display:flex;align-items:center;gap:14px;border:1px solid var(--border);border-radius:12px;background:#08090a;padding:12px 14px}
 #how .r b{display:block;font-size:17px;line-height:1.3}#how .r small{display:block;font-size:15px;line-height:1.4;color:var(--muted);margin-top:2px}
@@ -215,6 +215,7 @@ input[type=range]{width:100%;height:40px;accent-color:var(--blue);background:tra
 .strip{border:1px solid var(--border);border-radius:14px;background:#08090a;padding:12px 14px}.strip[hidden]{display:none}
 .strip .bars{position:relative;display:flex;align-items:flex-end;gap:2px;height:56px;margin-top:8px}.strip .bars i{flex:1;border-radius:2px;background:#24324a;min-width:0}.strip .bars i.b{background:var(--red)}
 .strip .bars i.on{box-shadow:0 0 0 2px #fff}.strip input[type=range]{position:absolute;inset:-6px 0;width:100%;height:calc(100% + 12px);margin:0;opacity:0;cursor:pointer}
+.strip input[type=range]{-webkit-appearance:none;appearance:none;padding:0}.strip input[type=range]::-webkit-slider-runnable-track{height:100%}.strip input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:2.5%;height:100%}.strip input[type=range]::-moz-range-thumb{width:2.5%;height:100%;border:0}
 .strip .bars:has(input:focus-visible){outline:2px solid var(--blue-text);outline-offset:4px;border-radius:4px}
 .strip .t{display:flex;justify-content:space-between;font:600 12px var(--mono);color:var(--muted);margin:6px 0 12px}
 .chb{border:1px solid var(--blue);border-radius:12px;background:#0c1320;padding:12px 14px;font-size:15px;line-height:1.45}.chb[hidden]{display:none}.chb b{color:#cfe4ff}
@@ -252,14 +253,14 @@ input[type=range]{width:100%;height:40px;accent-color:var(--blue);background:tra
           <a href="https://spanky3651.github.io/ReeSaber-Studio/?utm_source=flick-saber&amp;utm_campaign=footer-flick-saber" target="_blank" rel="noopener"><img src="data:image/png;base64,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" alt="">ReeSaber</a>
           <a href="https://beatsabergames.com/?utm_source=flick-saber&amp;utm_medium=footer&amp;utm_campaign=site" target="_blank" rel="noopener"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><radialGradient id='tg' cx='.3' cy='.25' r='.9'><stop offset='0' stop-color='%2312151d'/><stop offset='1' stop-color='%23000'/></radialGradient></defs><rect width='64' height='64' fill='url(%23tg)'/><g transform='rotate(-9 22 34)'><rect x='8' y='20' width='27' height='27' rx='6' fill='%23ff2740'/><path d='M13.5 26.5 L30.5 26.5 L22 34.5 Z' fill='%23ffffff' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/></g><g transform='rotate(11 42 31)'><rect x='29' y='17' width='27' height='27' rx='6' fill='%232f7bff' stroke='%2308090c' stroke-width='2.6'/><circle cx='36.5' cy='24.5' r='2.4' fill='%23ffffff'/><circle cx='48.5' cy='24.5' r='2.4' fill='%23ffffff'/><circle cx='36.5' cy='36.5' r='2.4' fill='%23ffffff'/><circle cx='48.5' cy='36.5' r='2.4' fill='%23ffffff'/></g></svg>" alt="">Beat Saber Games</a>
         </div>
-        <div class="updrow"><span class="nf-upd" id="footUpdated" data-updated="2026-12-21T21:45Z">Updated recently</span><span class="nf-cdot" id="footCdot" hidden>&middot;</span><span class="foot-count" id="footCount" hidden></span></div>
+        <div class="updrow"><span class="nf-upd" id="footUpdated" data-updated="2026-12-21T23:05Z">Updated recently</span><span class="nf-cdot" id="footCdot" hidden>&middot;</span><span class="foot-count" id="footCount" hidden></span></div>
       </div>
     </footer>
   </section>
 
   <section class="scr" id="search" hidden>
     <header class="top"><button class="ib" id="sBack" aria-label="Back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
-      <div class="in" style="flex:1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><path d="M21 21l-4.6-4.6"/></svg><input id="q" type="search" enterkeyhint="search" placeholder="Song, artist or mapper" autocomplete="off"></div></header>
+      <div class="in" style="flex:1;min-width:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><path d="M21 21l-4.6-4.6"/></svg><input id="q" type="search" enterkeyhint="search" placeholder="Song, artist or mapper" autocomplete="off"></div></header>
     <div class="pad">
       <div class="sorts" id="sorts"></div>
       <div class="err" id="sErr" hidden></div>
@@ -4272,7 +4273,8 @@ const DEF={dist:20,tol:60,look:1.8,speed:1,level:3,side:true,offset:0,sound:true
 const KEY='flickfall.settings.3',OLD=['flickfall.settings.2','flickfall.settings'];
 let S={...DEF};
 try{S={...DEF,...JSON.parse(localStorage.getItem(KEY)||JSON.stringify({offset:+JSON.parse(OLD.map(k=>localStorage.getItem(k)).find(Boolean)||'{}').offset||0}))}}catch{}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+let sRaw=null;try{sRaw=localStorage.getItem(KEY)}catch{}
+const save=()=>{try{const t=JSON.stringify(S);localStorage.setItem(KEY,t);sRaw=t}catch{}};
 if(!S.vib2){S.vib=true;S.vib2=1;save()}
 if(!S.notes2){if(!S.modePicked||S.level===2)S.level=3;S.notes2=1;save()}   // Notes switch replaced the four modes                 // vibration now starts on, once, for players who had the old default
 
@@ -4532,7 +4534,7 @@ function newGame(d,opt){
   for(const b of d.map.bombs)b.st=0;
   const lv=LV[S.level];WIN=lv.win;GREAT=WIN*.45;PERFECT=WIN*.18;clk.rate=opt?opt.speed:S.speed;
   G={d,opt:opt||null,skip:0,bad:[],song:cur,speed:clk.rate,level:S.level,live:false,m:thin(d.map,lv),lv,tol:()=>Math.min(88,S.tol+lv.tol),score:0,pts:0,seen:0,combo:0,best:0,c:{Perfect:0,Great:0,Good:0,Miss:0,'Wrong way':0,Bombs:0},dts:[],dh:[[],[]],look:lookFor(d,S.level),helper:S.helper!==false&&S.level<=1,
-    ptr:[0,0],bp:0,bd:0,ad:0,fx:[],adj:0,bi:0,say:[null,null],pulse:[0,0],frames:0,slow:0,lastF:0,end:Math.min(Math.max(d.map.last+1,cur.audio.duration),d.map.last+2.5)};
+    ptr:[0,0],bp:0,bd:0,ad:0,fx:[],adj:0,hl:[],off:S.offset,bi:0,say:[null,null],pulse:[0,0],frames:0,slow:0,lastF:0,end:Math.min(Math.max(d.map.last+1,cur.audio.duration),d.map.last+2.5)};
   if(opt){
     for(let q=0;q<2;q++)for(const n of G.m.hands[q]){if(n.t>=opt.from)break;n.st=3;G.ptr[q]++;G.skip++}
     while(G.bp<G.m.bombs.length&&G.m.bombs[G.bp].t<opt.from)G.bp++;
@@ -4556,8 +4558,8 @@ async function begin(d,still,opt){
   G.live=true;evStart();playFrom(G.song.audio,from,.6);
   onSwipe=hit;requestAnimationFrame(frame);
 }
-function evStart(){if(G.opt)return ev('practice');if(G.counted)return;G.counted=true;ev('song-start');evSong('play',G.song);ev('diff-'+G.d.name);ev('notes-'+(G.level>=2?'all':G.level===1?'fewer':'fewest'))}
-let wl=null;async function stayAwake(){try{wl=await navigator.wakeLock?.request('screen')}catch{}}
+function evStart(){if(G.counted)return;G.counted=true;if(G.opt)return ev('practice');ev('song-start');evSong('play',G.song);ev('diff-'+G.d.name);ev('notes-'+(G.level>=2?'all':G.level===1?'fewer':'fewest'))}
+let wl=null;async function stayAwake(){try{const n=await navigator.wakeLock?.request('screen'),old=wl;wl=n;if(old&&old!==n)old.release().catch(()=>{});if(mode==='home'){wl=null;n?.release().catch(()=>{})}}catch{}}
 // controller-style rumble: each event has its own feel; strength stretches the buzz (phones can only vary length)
 const BUZZ={hit:[14],perfect:[24],miss:[38],bomb:[40,45,70],test:[24,60,24]};
 function buzz(k){if(!S.vib||!navigator.vibrate)return;try{navigator.vibrate((BUZZ[k]||BUZZ.hit).map((v,i)=>i%2?v:Math.round(v*S.vibStr)))}catch{}}
@@ -4582,7 +4584,7 @@ function hit(h,ang,ms,x,y,kind){
     const dt=(t-pick.t)/clk.rate,a=Math.abs(dt),off=pick.ang===null?0:angDiff(ang,pick.ang);
     const time=1-.9*Math.min(1,Math.max(0,a-.008)/(WIN-.008)),dir=off<=15?1:Math.max(0,1-(off-15)/75);
     const pts=70*time+30*dir,k=pts>=96?'Perfect':pts>=85?'Great':'Good';
-    pick.st=1;G.c[k]++;G.seen++;G.pts+=pts;G.combo++;G.best=Math.max(G.best,G.combo);G.dts.push((raw-pick.t)/clk.rate);G.dh[h].push((raw-pick.t)/clk.rate);learn();
+    pick.st=1;G.c[k]++;G.seen++;G.pts+=pts;G.combo++;G.best=Math.max(G.best,G.combo);G.dts.push((raw-pick.t)/clk.rate);G.dh[h].push((raw-pick.t)/clk.rate);G.hl.push((raw-pick.t)/clk.rate);learn();
     G.score+=Math.round(pts*(G.combo>=60?4:G.combo>=30?3:G.combo>=10?2:1));
     G.pulse[h]=now;say(h,k,k==='Perfect'?'#ffffff':k==='Great'?'#5ff0a8':'#ffd9a0',Math.round(pts)+(k==='Perfect'?'':dt<0?'  early':'  late'));
     for(const p of S.side?[pick.parts[0]]:pick.parts){if(G.fx.length>40)G.fx.shift();const sp=use3()?A3.screenOf(h,S.side,p.x,p.y):{x:S.side?homeX(h):laneX(p.x,p.y,1),y:V.line};G.fx.push({x:sp.x,y:sp.y,h,ang,arr:p.ang,at:now});if(use3())A3.hitAt(h,S.side,p.x,p.y,ang)}
@@ -4598,7 +4600,7 @@ function hit(h,ang,ms,x,y,kind){
   }
 }
 // follows a player who is steadily early or late; moves only the judging, never the picture
-function learn(){if(!G.helper||(G.c.Miss+G.c['Wrong way'])>G.seen*.3)return;const d=G.dts;if(d.length<6||d.length%4)return;const v=d.slice(-12).sort((a,b)=>a-b),m=Math.max(-.12,Math.min(.12,v[v.length>>1]))*clk.rate;G.adj+=(m-G.adj)*.5}
+function learn(){if(!G.helper||(G.c.Miss+G.c['Wrong way'])>G.seen*.3)return;const d=G.hl;if(d.length<6||d.length%4)return;const v=d.slice(-12).sort((a,b)=>a-b),m=Math.max(-.12,Math.min(.12,v[v.length>>1]))*clk.rate;G.adj+=(m-G.adj)*.5}
 function sweep(t){
   t-=G.adj;
   if(G.lv.any)for(let h=0;h<2;h++){const n=G.m.hands[h][G.ptr[h]];   // an early wrong-way swipe still counts if no better one follows
@@ -4616,7 +4618,7 @@ function pause(){
   G.at=G.live?posAt(performance.now()):startAt(true);mode='pause';stopSrc();onSwipe=null;touches.clear();show('paused');
 }
 async function resume(){
-  await wakeAudio();if(mode!=='pause')return;mode='play';G.live=true;evStart();if(!G.opt)G.speed=Math.min(G.speed,S.speed);stayAwake();show(null);G.lastF=0;clk.rate=G.opt?G.opt.speed:S.speed;playFrom(G.song.audio,G.at,3);G.cd=G.at;onSwipe=hit;requestAnimationFrame(frame);
+  await wakeAudio();if(mode!=='pause')return;mode='play';G.live=true;evStart();if(G.off!==S.offset){G.off=S.offset;G.adj=0;G.hl=[]}if(!G.opt)G.speed=Math.min(G.speed,S.speed);stayAwake();show(null);G.lastF=0;clk.rate=G.opt?G.opt.speed:S.speed;playFrom(G.song.audio,G.at,3);G.cd=G.at;onSwipe=hit;requestAnimationFrame(frame);
 }
 function leave(to){mode='home';stopSrc();onSwipe=null;touches.clear();hudShow(false);try{wl?.release()}catch{}wl=null;show(to)}
 function finish(){
@@ -4937,12 +4939,14 @@ function show(id){
   if(id)SCR=id;
   hudShow(mode==='play'&&!id);
   if(id&&id!=='home')guard();
-  if(id==='home')renderHome();
+  if(id==='home'){renderHome();if(chWait&&chWait!==chFail)setTimeout(chSoon,0)}
 }
+const chSoon=()=>{if(skipPop)return setTimeout(chSoon,50);if(mode==='home'&&SCR==='home')openChallenge()};   // let a pending history.back() land first
 const atRoot=()=>mode==='home'&&SCR==='home'&&$('sheet').hidden;
 function guard(){if(!guarded){try{history.pushState({fs:1},'')}catch{}guarded=true}}
 function settle(){if(atRoot()&&guarded){guarded=false;skipPop=true;try{history.back()}catch{skipPop=false}}}
 addEventListener('popstate',()=>{
+  chTake();
   if(skipPop){skipPop=false;return}
   guarded=false;
   if(!$('how').hidden)closeHow();
@@ -4974,9 +4978,10 @@ function card(o){
 }
 const MY={q:''},MYSORT=[['recent','Recent'],['name','A to Z'],['best','Best score'],['easy','Easiest'],['new','Not played']];
 const nameOf=m=>String(m.title||'').replace(/^[^\p{L}\p{N}]+/u,'');
+const plain=t=>String(t).normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
 function mySongs(){
-  const q=MY.q.toLowerCase().split(/\s+/).filter(Boolean),k=S.mySort||'recent',b=m=>{const x=bestOf(m);return x?x.acc:-1},least=m=>Math.min(...Object.values(m.npsBy||{}).filter(n=>n>0),m.nps||99);
-  let a=q.length?SONGS.filter(m=>{const s=[m.title,m.artist,m.mapper,...(m.pls||[])].join(' ').toLowerCase();return q.every(w=>s.includes(w))}):SONGS.slice();
+  const q=plain(MY.q).split(/\s+/).filter(Boolean),k=S.mySort||'recent',b=m=>{const x=bestOf(m);return x?x.acc:-1},least=m=>Math.min(...Object.values(m.npsBy||{}).filter(n=>n>0),m.nps||99);
+  let a=q.length?SONGS.filter(m=>{const s=plain([m.title,m.artist,m.mapper,...(m.pls||[])].join(' '));return q.every(w=>s.includes(w))}):SONGS.slice();
   if(k==='name')a.sort((x,y)=>nameOf(x).localeCompare(nameOf(y),undefined,{sensitivity:'base',numeric:true}));
   else if(k==='best')a.sort((x,y)=>b(y)-b(x));
   else if(k==='easy')a.sort((x,y)=>least(x)-least(y));
@@ -5061,7 +5066,7 @@ function resultCard(d){
     open:()=>openSheet(byKey(key)?{saved:byKey(key)}:{doc:d}),
     dl:(btn,cv)=>{const first=!SONGS.length;btn.classList.add('busy');btn.innerHTML='';btn.style.setProperty('--p','4%');
       downloadDoc(d,f=>btn.style.setProperty('--p',Math.round(f*100)+'%')).then(rec=>{btn.classList.remove('busy');btn.classList.add('done');btn.innerHTML=CHECK_ICON;
-        if(!cv.querySelector('.sv'))cv.append(el('span','sv','SAVED'));if(SCR==='home')renderHome();if(first&&SONGS.length===1&&(SCR==='home'||SCR==='search')&&mode==='home'&&$('sheet').hidden&&byKey(rec.key))openSheet({saved:rec});toast(DB.ok?'Saved '+rec.title+' to My songs.':rec.title+' is ready. It won\u2019t be kept after you close the game.')},
+        if(!cv.querySelector('.sv'))cv.append(el('span','sv','SAVED'));if(SCR==='home')renderHome();if(!$('plist').hidden)plHead();if(first&&SONGS.length===1&&(SCR==='home'||SCR==='search')&&mode==='home'&&$('sheet').hidden&&byKey(rec.key))openSheet({saved:rec});toast(DB.ok?'Saved '+rec.title+' to My songs.':rec.title+' is ready. It won\u2019t be kept after you close the game.')},
       e=>{btn.classList.remove('busy');btn.innerHTML=ICON.dl;toast(msg(e)||'This song could not be saved.',5000)})}});
 }
 $('q').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const v=$('q').value.trim();$('q').blur();if(PLRE.test(v)){show('plist');$('plIn').value=v;return plLink(v)}SR.q=v;runSearch(true)}});
@@ -5093,15 +5098,15 @@ async function plLookup(songs,on){
   return songs.map(s=>({d:out.get(s.hash||s.id)||null,want:s.want}));
 }
 async function plOpen(load){
-  const my=++PL.tok;if(PL.run)PL.run.stop=true;
-  PL.docs=[];PL.shown=0;$('plErr').hidden=$('plHead').hidden=true;$('plMore').hidden=true;$('plRes').replaceChildren();$('plBusy').hidden=false;$('plBusy').textContent='Reading the playlist...';
+  const my=++PL.tok;$('plErr').hidden=true;$('plBusy').hidden=false;                 // the list on screen stays until the new one is in
+  $('plBusy').textContent='Reading the playlist...';
   try{
     const{name,rows}=await load(n=>{if(my===PL.tok)$('plBusy').textContent='Found '+n+' songs so far...'});if(my!==PL.tok)return;
     const seen=new Set(),docs=[];let lost=0,mods=0;
     for(const{d,want}of rows){if(!d||!d.versions||!d.versions[0]){lost++;continue}if(!okDoc(d)){mods++;continue}
       const k=keyOf(d);if(seen.has(k))continue;seen.add(k);d.flPl=name;d.flWant=stdDiffs(d.versions[0]).some(x=>dname(x.difficulty)===want)?want:'';docs.push(d)}
-    PL.name=name;PL.docs=docs;PL.lost=lost;PL.mods=mods;ev('playlist-open');
     if(!docs.length)throw new MapError(rows.length?'None of the songs in this playlist can be played here.':'This playlist is empty.');
+    if(PL.run)PL.run.stop=true;PL.name=name;PL.docs=docs;PL.lost=lost;PL.mods=mods;ev('playlist-open');$('plRes').replaceChildren();
     PL.shown=30;plDraw();
   }catch(e){if(my!==PL.tok)return;$('plErr').textContent=msg(e)||'Could not reach BeatSaver. Check your connection, then try again.';$('plErr').hidden=false}
   finally{if(my===PL.tok)$('plBusy').hidden=true}
@@ -5116,19 +5121,20 @@ function plDraw(){
 function plHead(){
   const n=PL.docs.length,left=plLeft().length,b=$('plAll');$('plName').textContent=PL.name;
   $('plNote').textContent=n+(n===1?' song':' songs')+(n-left?', '+(n-left)+' saved':'')+'.'+(PL.mods?' '+PL.mods+(PL.mods===1?' needs':' need')+' mods or another mode and '+(PL.mods===1?'is':'are')+' hidden.':'')+(PL.lost?' '+PL.lost+(PL.lost===1?' is':' are')+' not on BeatSaver.':'');
-  b.hidden=!DB.ok&&!PL.run;b.disabled=!PL.run&&!left;
+  b.hidden=!DB.ok&&!PL.run;b.disabled=!PL.run&&!left;if(n&&!left)plTag();
   b.textContent=PL.run?'Stop ('+PL.run.done+' of '+PL.run.all+' saved)':left?'Save '+(left===n?'all ':'the other ')+left+(left===1?' song':' songs')+' (about '+left*3+' MB)':'All saved';
 }
+function plTag(){for(const d of PL.docs){const m=byKey(keyOf(d));if(m&&!(m.pls||[]).includes(PL.name)){m.pls=[...(m.pls||[]),PL.name];store.put(m).catch(()=>{})}}}
 async function plSave(){
   if(PL.run){PL.run.stop=true;return}
   const todo=plLeft(),run=PL.run={stop:false,done:0,all:todo.length,bad:0,row:0,why:''};let at=0;ev('playlist-save');
-  for(const d of PL.docs){const m=byKey(keyOf(d));if(m&&!(m.pls||[]).includes(PL.name)){m.pls=[...(m.pls||[]),PL.name];store.put(m).catch(()=>{})}}
-  const upd=()=>{if(!$('plist').hidden)plDraw()};upd();
+  plTag();
+  const upd=()=>{if(!$('plist').hidden)plDraw();else if(atRoot())renderHome()};upd();
   const work=async()=>{while(!run.stop&&at<todo.length){
     while(mode!=='home'&&!run.stop)await nap(700);                                // unpacking would make a song stutter, so wait it out
     if(run.stop)break;const d=todo[at++];if(!d)break;
     try{await downloadDoc(d);run.done++;run.row=0}
-    catch(e){run.bad++;run.row++;const t=msg(e)||'';if(/out of space/.test(t)){run.stop=true;run.why=t}else if(run.row>=4){run.stop=true;run.why='Saving stopped because BeatSaver isn\u2019t answering. Check your connection, then try again.'}}
+    catch(e){run.bad++;if(!e.map)run.row++;const t=msg(e)||'';if(/out of space/.test(t)){run.stop=true;run.why=t}else if(run.row>=4){run.stop=true;run.why=/on this phone/.test(t)?t:'Saving stopped because BeatSaver isn\u2019t answering. Check your connection, then try again.'}}
     upd()}};
   await Promise.all([work(),work()]);
   PL.run=null;upd();if(SCR==='home')renderHome();
@@ -5160,6 +5166,7 @@ function togglePreview(url,btn){
 /* ---------- song sheet ---------- */
 const SH={item:null,sel:null,delArm:0};
 function openSheet(item){
+  if(S.back&&!(CH&&(item.saved?item.saved.id:item.doc.id)===CH.id)){S.level=S.back.level;S.modePicked=S.back.picked;delete S.back;if(CH)CH.set=false;SH.sel=null;save()}   // a challenge only borrows the Notes choice
   stopPreview();SH.item=item;SH.delArm=0;SH.calOk=0;$('shCal').hidden=true;$('shGo').parentElement.hidden=false;
   const m=item.saved,d=item.doc;
   $('shErr').hidden=true;$('shBar').hidden=true;
@@ -5193,7 +5200,7 @@ function drawSheetPlay(){
     for(let j=0;j<24;j++){const bar=el('i');bar.style.height=(bins?Math.max(6,Math.round(100*bins[k][j]/top)):12)+'%';g.append(bar)}
     const t=d?thin(d.map,LV[i]).total:null;b.append(g,el('b',null,name),el('small',null,t==null?'- swipes':t+' swipes'),el('small',null,sub));
     b.setAttribute('aria-pressed',i===S.level);b.setAttribute('aria-label',name+' notes'+(t!=null?', '+t+' swipes':''));
-    b.onclick=()=>{S.level=i;S.modePicked=true;save();drawSheetPlay()};return b}));
+    b.onclick=()=>{S.level=i;S.modePicked=true;delete S.back;save();drawSheetPlay()};return b}));
   const easier=DORDER.slice(0,DORDER.indexOf(SH.sel)).filter(n=>m.diffs.includes(n)).pop(),hp=$('shHelp');
   hp.hidden=!easier;if(easier){const bn=el('button',null,DNAME[easier]||easier);bn.onclick=()=>{SH.sel=easier;drawSheetPlay()};
     hp.replaceChildren('Want the mapper\u2019s own easier chart? ',bn,m.npsBy&&m.npsBy[easier]?' is '+m.npsBy[easier].toFixed(1)+' NPS.':'.')}
@@ -5254,7 +5261,7 @@ $('sheet').addEventListener('touchend',e=>{if(dragY!=null&&e.changedTouches[0].c
 
 /* ---------- download and save ---------- */
 async function addSong(buf,meta){
-  let m;try{m=await loadMap(buf)}catch(e){ev('err-map');throw e}                                            // refuse maps the game cannot play
+  let m;try{m=await loadMap(buf)}catch(e){ev('err-map');if(e)e.map=true;throw e}                                            // refuse maps the game cannot play
   const last=Math.max(...m.diffs.map(d=>d.map.last));
   const rec={key:meta.key,id:meta.id||'',title:meta.title||m.info.title,artist:meta.artist||m.info.artist,mapper:meta.mapper||m.info.mapper||'',
     dur:meta.dur||Math.round(last+2),bpm:meta.bpm||m.info.bpm,nps:meta.nps||0,diffs:m.diffs.map(d=>d.name),
@@ -5282,7 +5289,7 @@ function downloadDoc(d,onProg){
       for(;;){const{done,value}=await rd.read();if(done)break;alive();parts.push(value);n+=value.length;onProg&&onProg(total?Math.max(.04,n/total):.6)}
     }catch(e){throw e instanceof MapError?e:new MapError('Could not download the song. Check your connection, then try again.')}
     finally{clearTimeout(idle)}
-    got=true;
+    got=true;while(mode!=='home')await nap(700);                                    // unpacking would make a song stutter, so wait it out
     const sd=stdDiffs(v);
     return addSong(await new Blob(parts).arrayBuffer(),{key,id:d.id,want:d.flWant||'',pls:d.flPl?[d.flPl]:[],title:d.metadata.songName,artist:d.metadata.songAuthorName,mapper:d.metadata.levelAuthorName,dur:d.metadata.duration,bpm:d.metadata.bpm,nps:Math.max(...sd.map(x=>x.nps||0)),npsBy:Object.fromEntries(sd.map(x=>[dname(x.difficulty),x.nps||0])),starsBy:Object.fromEntries(sd.filter(x=>x.blStars||x.stars).map(x=>[dname(x.difficulty),x.blStars||x.stars]))});
   })().then(r=>{ev('song-saved');return r},e=>{if(!got)ev('err-download');throw e}).finally(()=>DLS.delete(key));
@@ -5335,32 +5342,40 @@ function chLink(id,diff,level,acc){
   return base+'?utm_source=challenge&utm_campaign=friend-challenge#c='+id+'.'+DORDER.indexOf(diff)+'.'+level+'.'+Math.round(acc*100);
 }
 function chRead(hash){const m=/^#c=([0-9a-f]{1,6})\.([0-4])\.([013])\.(\d{1,5})$/i.exec(hash||'');return m&&+m[4]<=10000?{id:m[1].toLowerCase(),diff:DORDER[+m[2]],level:+m[3],acc:+m[4]/100,set:false}:null}
+const chKeep=h=>{try{h?sessionStorage.setItem('flicksaber.challenge',h):sessionStorage.removeItem('flicksaber.challenge')}catch{}};
+let chTok=0,chWait='',chFail='';
+const chPend=h=>{chWait=h;try{h?sessionStorage.setItem('flicksaber.waiting',h):sessionStorage.removeItem('flicksaber.waiting')}catch{}};
+function chTake(){if(chRead(location.hash)){chPend(location.hash);chFail='';chDone()}}
 async function openChallenge(){
-  const c=chRead(location.hash);if(!c||mode!=='home')return;
+  chTake();const h=chWait,c=chRead(h);if(!c||mode!=='home')return;const my=++chTok;
   const saved=SONGS.find(s=>s.id===c.id);let doc=null;
   if(!saved){
     toast('Loading the challenge...',15000);
     try{const r=await fetch('https://api.beatsaver.com/maps/id/'+c.id,{signal:quit(15000)});
       if(r.status===404)throw new MapError('The song in that challenge is no longer on BeatSaver.');if(!r.ok)throw 0;
       doc=await r.json();if(!okDoc(doc))throw new MapError('The song in that challenge needs mods, so it can\u2019t be played here.')}
-    catch(e){return toast(msg(e)||'Could not load that challenge. Check your connection, then open the link again.',8000)}
-    $('toast').hidden=true;
+    catch(e){if(my!==chTok)return;if(msg(e))chPend('');else chFail=h;return toast(msg(e)||(navigator.onLine===false?'Could not load that challenge. It will open when you\u2019re back online.':'Could not load that challenge. Check your connection, then open the link again.'),8000)}
+    if(my!==chTok)return;$('toast').hidden=true;
   }
   if(mode!=='home')return;                                                       // they started a song while it loaded
-  try{history.replaceState(history.state,'',location.pathname+location.search)}catch{}
+  chPend('');chKeep(h);
   CH=c;ev('challenge-open');openSheet(saved?{saved}:{doc});
 }
-addEventListener('hashchange',()=>openChallenge());
+const chDone=()=>{try{history.replaceState(history.state,'',location.pathname+location.search)}catch{}};
+addEventListener('hashchange',()=>openChallenge());addEventListener('online',()=>openChallenge());
 // the sheet of a challenged song starts on the challenge's own difficulty and Notes choice
 function chSheet(m,d){
   const on=!!CH&&(m?m.id:d.id)===CH.id;$('shCh').hidden=!on;if(!on)return;
-  const b=el('b',null,'Beat '+pctOf(CH.acc));$('shCh').replaceChildren(b,' on '+CH.diff+' with '+NNAME[CH.level]+' notes. A friend sent you this challenge.');
-  if(m&&!CH.set){CH.set=true;SH.fresh=m.key;if(m.diffs.includes(CH.diff))SH.sel=CH.diff;S.level=CH.level;S.modePicked=true}
+  const b=el('b',null,'Beat '+pctOf(CH.acc));const has=m?m.diffs.includes(CH.diff):stdDiffs(d.versions[0]).some(x=>dname(x.difficulty)===CH.diff);
+  $('shCh').replaceChildren(b,' on '+CH.diff+' with '+NNAME[CH.level]+' notes. '+(!has?'This map no longer has that difficulty, so the challenge can\u2019t be played.':'A friend sent you this challenge.'+(S.speed!==1?' It only counts at 100% song speed, and yours is '+Math.round(S.speed*100)+'%.':'')));
+  if(m&&!has&&S.back){S.level=S.back.level;S.modePicked=S.back.picked;delete S.back;save()}
+  if(m&&has&&!CH.set){CH.set=true;SH.fresh=m.key;SH.sel=CH.diff;if(!S.back)S.back={level:S.level,picked:!!S.modePicked};S.level=CH.level;S.modePicked=true;save()}
 }
 function drawChallenge(g,acc){
   const m=g.song&&byKey(g.song.key),full=!g.opt&&g.speed===1,box=$('rCh');
-  const on=full&&CH&&m&&m.id===CH.id&&CH.diff===g.d.name&&CH.level===g.level;box.hidden=!on;
-  if(on){const won=acc>=CH.acc;if(won)ev('challenge-won');box.replaceChildren(el('b',null,won?'Challenge beaten!':'So close.'),won?' You got '+pctOf(acc)+' against '+pctOf(CH.acc)+'.':' You needed '+pctOf(CH.acc)+' and got '+pctOf(acc)+'.');
+  const on=!g.opt&&CH&&m&&m.id===CH.id&&CH.diff===g.d.name&&CH.level===g.level;box.hidden=!on;
+  if(on&&!full)box.replaceChildren(el('b',null,'This run didn\u2019t count.'),' You played at '+Math.round(g.speed*100)+'% speed. The challenge needs 100%, which you can set in Settings.');
+  else if(on){const won=Math.round(acc*100)>=Math.round(CH.acc*100);if(won){ev('challenge-won');chKeep('')}box.replaceChildren(el('b',null,won?'Challenge beaten!':'So close.'),won?' You got '+pctOf(acc)+' against '+pctOf(CH.acc)+'.':' You needed '+pctOf(CH.acc)+' and got '+pctOf(acc)+'.');
     if(!won&&CH.acc-acc>5)box.firstChild.textContent='Not yet.'}
   const s=$('rShare');s.hidden=!full||!m||!m.id;s.disabled=false;s.textContent='Challenge a friend';s.onclick=()=>shareChallenge(g,m,acc);
 }
@@ -5428,7 +5443,7 @@ let tuneBack='home';
 const openTune=b=>{tuneBack=b;drawTune();show('tune')};
 $('goSet').onclick=()=>openTune('home');$('tune2').onclick=()=>openTune('paused');
 $('tDone').onclick=()=>{show(tuneBack);if(tuneBack==='home')settle()};
-$('tReset').onclick=()=>{S={...DEF,offset:S.offset,level:S.level,calDone:S.calDone,calSkip:S.calSkip,calLat:S.calLat,modePicked:S.modePicked,vib2:S.vib2,notes2:S.notes2,howto:S.howto,mySort:S.mySort};save();drawTune();fit()};
+$('tReset').onclick=()=>{S={...DEF,back:S.back,offset:S.offset,level:S.level,calDone:S.calDone,calSkip:S.calSkip,calLat:S.calLat,modePicked:S.modePicked,vib2:S.vib2,notes2:S.notes2,howto:S.howto,mySort:S.mySort};save();drawTune();if(A3)A3.quality(0);$('g3').hidden=!use3();fit()};
 $('calBtn').onclick=calOpen;$('calGo').onclick=calStart;$('calBack').onclick=calEnd;$('calRe').onclick=calStart;$('calAgain').onclick=calStart;$('calOk').onclick=calEnd;$('calMinus').onclick=()=>calNudge(-10);$('calPlus').onclick=()=>calNudge(10);
 $('goSearch').onclick=openSearch;$('emptySearch').onclick=openSearch;
 $('sBack').onclick=()=>{stopPreview();show('home');settle()};
@@ -5442,7 +5457,21 @@ $('quit').onclick=quitSong;$('quitBtn').onclick=quitSong;
 cv.addEventListener('pointerdown',down);cv.addEventListener('pointermove',move);cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
-document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();stopPreview();if(mode==='cal')calEnd()}else if(mode==='play')stayAwake()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();stopPreview();if(mode==='cal')calEnd()}else{if(mode==='play')stayAwake();freshen()}});
+// a challenge link opens a second tab, so take in the settings, songs and scores that tab saved
+async function freshen(){
+  if(mode!=='home'&&mode!=='pause')return;
+  try{const t=localStorage.getItem(KEY);if(t&&t!==sRaw){const n={...DEF,...JSON.parse(t)};if(n.back||S.back){n.level=S.level;n.modePicked=S.modePicked;n.back=S.back}S=n;sRaw=t;if(A3)A3.quality(S.gfxQ||0);$('g3').hidden=!use3();fit();if(SCR==='tune')drawTune();if(SH.item){chSheet(SH.item.saved,SH.item.doc);if(SH.item.saved)drawSheetPlay()}}}catch{}
+  if(!DB.ok)return;
+  const had=new Set(SONGS),pic=()=>JSON.stringify(SONGS),was=pic();let all;try{all=await store.all()}catch{return}
+  for(const r of all){const m=byKey(r.key);if(!m){SONGS.push(r);continue}
+    const best={...r.best};for(const k in m.best)if(!best[k]||m.best[k].acc>best[k].acc)best[k]={...m.best[k],fc:m.best[k].fc||!!(best[k]&&best[k].fc)};else if(m.best[k].fc)best[k]={...best[k],fc:true};
+    if(r.pls)m.pls=[...new Set([...(m.pls||[]),...r.pls])];
+    if((r.playedAt||0)>(m.playedAt||0))Object.assign(m,{playedAt:r.playedAt,last:r.last});if(r.lookMul)m.lookMul=r.lookMul;m.best=best}
+  const keys=new Set(all.map(r=>r.key));SONGS=SONGS.filter(m=>keys.has(m.key)||!had.has(m));
+  if(pic()===was)return;SONGS.sort((a,b)=>(b.playedAt||b.savedAt)-(a.playedAt||a.savedAt));
+  if(mode!=='home')return;const o=SH.item&&SH.item.saved;if(o)byKey(o.key)?drawSheetPlay():closeSheet();if(SCR==='home')renderHome();else refreshSaved();
+}
 addEventListener('resize',fit);
 matchMedia('(orientation:landscape) and (pointer:coarse) and (max-height:560px)').addEventListener?.('change',e=>{if(e.matches)pause()});   // same rule as #turn
 
@@ -5466,7 +5495,7 @@ matchMedia('(orientation:landscape) and (pointer:coarse) and (max-height:560px)'
   u.textContent='Updated '+(m<1?'just now':m<60?Math.round(m)+(Math.round(m)===1?' minute':' minutes')+' ago':m<1440?Math.round(m/60)+(Math.round(m/60)===1?' hour':' hours')+' ago':Math.round(m/1440)+(Math.round(m/1440)===1?' day':' days')+' ago')};tick();setInterval(tick,6e4)})();
 
 fit();
-dbOpen().then(loadSongs).catch(()=>{}).then(()=>{renderHome();drawStore();openChallenge()});
+dbOpen().then(loadSongs).catch(()=>{}).then(()=>{try{CH=chRead(sessionStorage.getItem('flicksaber.challenge'));chWait=sessionStorage.getItem('flicksaber.waiting')||''}catch{}renderHome();drawStore();openChallenge()});
 
 </script>
 <script>
