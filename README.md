@@ -37,10 +37,10 @@ Each hit scores up to 100 points for timing and direction. Keep a combo going to
 - **BeatSaver search** - find any song by name, artist, mapper, map key or link, sort by top rated, newest or curated, and show ranked maps only
 - **Good first songs** - an empty library starts you off with popular songs that have easy charts
 - **All, Fewer or Fewest notes** - thin out a chart that is too dense for two thumbs, with a small chart showing how busy each choice is
-- **Practice from your misses** - results show where in the song you missed. Pick a spot and practice from there at full speed, 80% or 60%. Practice runs never touch your scores
-- **Challenge a friend** - share a picture and a link that opens the same song, difficulty and notes setting with your score to beat
+- **Practice from your misses** - results show where in the song you missed. Pick a spot and practice from there at full speed, 80% or 60%, as many times as you like. Your misses from the full song stay on screen so you can work through them, and practice never touches your scores
+- **Challenge a friend** - share a picture and a link that opens the same song, difficulty and notes setting with your score to beat. The song keeps a "Beat 86.50%" tag until it's beaten
 - **Playlist import** - open a `.bplist` file, such as one from [Playlist Studio](https://spanky3651.github.io/Playlist-Studio/?utm_source=github&utm_campaign=readme-flick-saber), or paste a BeatSaver playlist link, then save the songs you want or all of them
-- **My songs** - covers, best scores, full combos, search and sorting. Songs and scores are kept on your phone
+- **My songs** - covers, best scores, full combos, search, sorting, and a button for each playlist you've imported. Songs and scores are kept on your phone
 - **3D arena** - built with three.js, with light towers, lasers and a mirror floor that react to the beat. It lowers its own quality on slower phones, or you can switch it off
 - **Guided calibration** - tap along to 16 clicks, then check that a flashing box lines up with the sound. Bluetooth headphones need this most
 - **Feels like a controller** - separate vibration patterns for hits, perfects, misses and bombs, with a strength setting

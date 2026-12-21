@@ -81,7 +81,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-text);outl
 .dg button small{display:block;font:600 12px var(--sans);color:var(--muted);margin-top:2px}
 .dg button[aria-pressed=true]{background:#0d1a33;box-shadow:inset 0 0 0 2px currentColor}
 .dg button:disabled{opacity:.35}
-.row2{display:flex;gap:10px}
+.row2{display:flex;gap:10px}#rAgain{white-space:nowrap;padding-left:8px;padding-right:8px}
 .row2 .ib{width:54px;height:54px}
 #quitBtn{position:absolute;left:10px;top:max(10px,env(safe-area-inset-top));width:48px;height:48px;padding:0;border-radius:12px;background:rgba(0,0,0,.6);border:1px solid var(--border-2);display:grid;place-items:center;z-index:2}
 .card .cv .dl svg{width:20px;height:20px}
@@ -92,6 +92,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-text);outl
 .seg.modes button small{font:600 12px var(--sans);letter-spacing:0;text-transform:none;opacity:.85}
 .trow{display:flex;align-items:center;gap:8px}.trow>div{flex:1}.trow b{font-size:18px}.trow .ib{font-size:22px;font-weight:700}
 .dg button .np{display:block;font:600 12px var(--mono);color:var(--muted);margin-top:1px}
+.c.chal{color:#cfe4ff;border-color:var(--blue);background:#0d1a33}
 .c.star{color:var(--amber);border-color:#5a4416}
 /* footer */
 .nf{margin-top:auto;padding:28px 16px 8px;display:flex;flex-direction:column;align-items:center;gap:16px;border-top:1px solid var(--border)}
@@ -218,9 +219,9 @@ input[type=range]{width:100%;height:40px;accent-color:var(--blue);background:tra
 .strip input[type=range]{-webkit-appearance:none;appearance:none;padding:0}.strip input[type=range]::-webkit-slider-runnable-track{height:100%}.strip input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:2.5%;height:100%}.strip input[type=range]::-moz-range-thumb{width:2.5%;height:100%;border:0}
 .strip .bars:has(input:focus-visible){outline:2px solid var(--blue-text);outline-offset:4px;border-radius:4px}
 .strip .t{display:flex;justify-content:space-between;font:600 12px var(--mono);color:var(--muted);margin:6px 0 12px}
-.chb{border:1px solid var(--blue);border-radius:12px;background:#0c1320;padding:12px 14px;font-size:15px;line-height:1.45}.chb[hidden]{display:none}.chb b{color:#cfe4ff}
+.chb{border:1px solid var(--blue);border-radius:12px;background:#0c1320;padding:12px 14px;font-size:15px;line-height:1.45}.chb[hidden]{display:none}.chb button{display:block;background:none;border:0;padding:10px 0 4px;min-height:36px;font:600 14px var(--sans);color:#aab2c0;text-decoration:underline}.chb b{color:#cfe4ff}
 .stats div:last-child:nth-child(odd){grid-column:1/-1}
-#myBar{display:flex;flex-direction:column;gap:10px}#myBar[hidden]{display:none}
+#myBar{display:flex;flex-direction:column;gap:10px}#myBar[hidden],#myPls[hidden]{display:none}#myPls button{max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #plIn{width:100%;font:500 16px var(--sans);color:var(--text);background:#08090a;border:1px solid var(--border-2);border-radius:12px;padding:0 14px;height:48px;min-width:0}
 </style>
 </head>
@@ -237,7 +238,7 @@ input[type=range]{width:100%;height:40px;accent-color:var(--blue);background:tra
     <div class="pad">
       <div class="warnbox" id="noStore" hidden>Saving isn't available in this browser mode, so songs you download will be gone when you close the game.</div>
       <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>My songs<span class="n" id="songCount"></span></div>
-      <div id="myBar" hidden><div class="in"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><path d="M21 21l-4.6-4.6"/></svg><input id="myQ" type="search" placeholder="Find in My songs" aria-label="Find in My songs" autocomplete="off"></div><div class="sorts" id="mySorts"></div></div>
+      <div id="myBar" hidden><div class="row2"><div class="in" style="flex:1;min-width:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><path d="M21 21l-4.6-4.6"/></svg><input id="myQ" type="search" placeholder="Find in My songs" aria-label="Find in My songs" autocomplete="off"></div><button class="btn ghost" id="goPl2" aria-label="Import a playlist" style="width:auto;flex:none;padding:10px 13px">+ Playlist</button></div><div class="sorts" id="mySorts"></div><div class="sorts" id="myPls" role="group" aria-label="Playlists" hidden></div></div>
       <div class="grid2" id="mine"></div><p class="note" id="myNone" style="text-align:center" hidden>No saved song matches that.</p>
       <div id="mineEmpty" class="starter" hidden><div class="st-h"><b>Pick a song to start</b><span>Popular songs with easy charts.</span></div><div class="grid2" id="starter"></div><p class="note" id="stNote" style="text-align:center;margin:0"></p><div class="err" id="stErr" hidden></div><button class="btn solid" id="stRetry" hidden>Try again</button><button class="btn ghost" id="emptySearch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><path d="M21 21l-4.6-4.6"/></svg>Search for any song</button></div>
       <button class="btn ghost" id="goPl">Import a playlist</button>
@@ -253,7 +254,7 @@ input[type=range]{width:100%;height:40px;accent-color:var(--blue);background:tra
           <a href="https://spanky3651.github.io/ReeSaber-Studio/?utm_source=flick-saber&amp;utm_campaign=footer-flick-saber" target="_blank" rel="noopener"><img src="data:image/png;base64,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" alt="">ReeSaber</a>
           <a href="https://beatsabergames.com/?utm_source=flick-saber&amp;utm_medium=footer&amp;utm_campaign=site" target="_blank" rel="noopener"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><radialGradient id='tg' cx='.3' cy='.25' r='.9'><stop offset='0' stop-color='%2312151d'/><stop offset='1' stop-color='%23000'/></radialGradient></defs><rect width='64' height='64' fill='url(%23tg)'/><g transform='rotate(-9 22 34)'><rect x='8' y='20' width='27' height='27' rx='6' fill='%23ff2740'/><path d='M13.5 26.5 L30.5 26.5 L22 34.5 Z' fill='%23ffffff' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/></g><g transform='rotate(11 42 31)'><rect x='29' y='17' width='27' height='27' rx='6' fill='%232f7bff' stroke='%2308090c' stroke-width='2.6'/><circle cx='36.5' cy='24.5' r='2.4' fill='%23ffffff'/><circle cx='48.5' cy='24.5' r='2.4' fill='%23ffffff'/><circle cx='36.5' cy='36.5' r='2.4' fill='%23ffffff'/><circle cx='48.5' cy='36.5' r='2.4' fill='%23ffffff'/></g></svg>" alt="">Beat Saber Games</a>
         </div>
-        <div class="updrow"><span class="nf-upd" id="footUpdated" data-updated="2026-12-21T23:05Z">Updated recently</span><span class="nf-cdot" id="footCdot" hidden>&middot;</span><span class="foot-count" id="footCount" hidden></span></div>
+        <div class="updrow"><span class="nf-upd" id="footUpdated" data-updated="2026-12-21T23:36Z">Updated recently</span><span class="nf-cdot" id="footCdot" hidden>&middot;</span><span class="foot-count" id="footCount" hidden></span></div>
       </div>
     </footer>
   </section>
@@ -340,8 +341,9 @@ input[type=range]{width:100%;height:40px;accent-color:var(--blue);background:tra
       <p class="note" id="rHint"></p>
       <button class="btn ghost" id="rApply" hidden></button>
       <div class="row2"><button class="btn ghost" id="rHome">Back</button><button class="btn solid" id="rAgain">Play again</button></div>
+      <button class="btn ghost" id="rFull" hidden>Play full song</button>
       <button class="btn ghost" id="rShare" hidden>Challenge a friend</button>
-      <div class="strip" id="rStrip" hidden><div class="lbl">Where you missed</div><div class="bars" id="rBars"></div><div class="t"><span>0:00</span><span id="rMid"></span><span id="rEnd"></span></div>
+      <div class="strip" id="rStrip" hidden><div class="lbl" id="rStripT">Where you missed</div><div class="bars" id="rBars"></div><div class="t"><span>0:00</span><span id="rMid"></span><span id="rEnd"></span></div>
         <div class="seg" id="rSpeed" role="group" aria-label="Practice speed" style="margin-bottom:10px"></div><button class="btn ghost" id="rPrac"></button></div>
     </div>
   </section>
@@ -4626,7 +4628,7 @@ function finish(){
   const total=Math.max(1,g.m.total-g.skip),acc=g.pts/total,fc=!(g.c.Miss+g.c['Wrong way']+g.c.Bombs);
   if(g.opt)$('rBest').textContent='Practice from '+fmt(g.opt.from)+'. Not saved as a score.';
   else{recordBest(g,acc);ev('song-end');evSong('done',g.song);ev('grade-'+GRADE(acc));if(fc)ev('full-combo')}
-  $('rFC').hidden=!fc||!!g.opt;$('rAgain').textContent=g.opt?'Play full song':'Play again';$('results').scrollTop=0;
+  $('rFC').hidden=!fc||!!g.opt;$('rAgain').textContent=g.opt?'Practice again':'Play again';$('rFull').hidden=!g.opt;$('results').scrollTop=0;
   drawChallenge(g,acc);drawStrip(g);
   $('rSong').textContent=g.song.info.title;$('rSub').textContent=g.d.name+' / '+g.lv.n+(g.speed<1?' / '+Math.round(g.speed*100)+'% speed':'');$('rAcc').textContent=acc.toFixed(2)+'%';$('rRank').textContent=GRADE(acc);
   $('rScore').textContent=g.score.toLocaleString()+' points';
@@ -4970,18 +4972,19 @@ function card(o){
   if(o.dl){const p=el('button','pv dl'+(o.saved?' done':''));p.setAttribute('aria-label',(o.saved?'Saved: ':'Download ')+o.title);p.innerHTML=o.saved?CHECK_ICON:ICON.dl;
     p.onclick=e=>{e.stopPropagation();if(p.classList.contains('done'))return o.open();if(!p.classList.contains('busy'))o.dl(p,cv)};cv.append(p)}
   const tx=el('div','tx');tx.append(el('div','t',o.title),el('div','a',o.artist||'Unknown artist'),el('div','m','by '+(o.mapper||'unknown')));
-  const ch=el('div','chips');ch.append(chip(fmt(o.dur)));
+  const ch=el('div','chips');if(o.ch)ch.append(chip('Beat '+pctOf(o.ch.acc),'chal'));ch.append(chip(fmt(o.dur)));
   for(const d of DORDER)if(o.diffs.includes(d))ch.append(chip(DCHIP[d][0],DCHIP[d][1]));
   if(o.nps)ch.append(chip(o.nps.toFixed(1)+' NPS'));
   if(o.stars)ch.append(chip('\u2605'+o.stars.toFixed(1),'star'));
   tx.append(ch);c.append(cv,tx);c.onclick=o.open;return c;
 }
-const MY={q:''},MYSORT=[['recent','Recent'],['name','A to Z'],['best','Best score'],['easy','Easiest'],['new','Not played']];
+const MY={q:'',pl:''},MYSORT=[['recent','Recent'],['name','A to Z'],['best','Best score'],['easy','Easiest'],['new','Not played']];
 const nameOf=m=>String(m.title||'').replace(/^[^\p{L}\p{N}]+/u,'');
 const plain=t=>String(t).normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
 function mySongs(){
   const q=plain(MY.q).split(/\s+/).filter(Boolean),k=S.mySort||'recent',b=m=>{const x=bestOf(m);return x?x.acc:-1},least=m=>Math.min(...Object.values(m.npsBy||{}).filter(n=>n>0),m.nps||99);
   let a=q.length?SONGS.filter(m=>{const s=plain([m.title,m.artist,m.mapper,...(m.pls||[])].join(' '));return q.every(w=>s.includes(w))}):SONGS.slice();
+  if(MY.pl)a=a.filter(m=>(m.pls||[]).includes(MY.pl));
   if(k==='name')a.sort((x,y)=>nameOf(x).localeCompare(nameOf(y),undefined,{sensitivity:'base',numeric:true}));
   else if(k==='best')a.sort((x,y)=>b(y)-b(x));
   else if(k==='easy')a.sort((x,y)=>least(x)-least(y));
@@ -4989,15 +4992,19 @@ function mySongs(){
   return a;
 }
 function drawMySorts(){$('mySorts').replaceChildren(...MYSORT.map(([k,n])=>{const b=el('button',null,n);b.setAttribute('aria-pressed',(S.mySort||'recent')===k);b.onclick=()=>{S.mySort=k;save();renderHome()};return b}))}
+function drawMyPls(){
+  const names=[...new Set(SONGS.flatMap(m=>m.pls||[]))].filter(Boolean).sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base',numeric:true}));if(!names.includes(MY.pl))MY.pl='';
+  $('myPls').hidden=!names.length;$('myPls').replaceChildren(...['',...names].map(n=>{const b=el('button',null,n||'All songs');b.setAttribute('aria-pressed',MY.pl===n);b.onclick=()=>{MY.pl=MY.pl===n?'':n;renderHome()};return b}));
+}
 $('myQ').addEventListener('input',()=>{MY.q=$('myQ').value.trim();renderHome()});
 $('myQ').addEventListener('keydown',e=>{if(e.key==='Enter')$('myQ').blur()});
 function renderHome(){
   $('noStore').hidden=DB.ok;
   $('songCount').textContent=SONGS.length?SONGS.length+(SONGS.length===1?' song':' songs'):'';
   $('mineEmpty').hidden=SONGS.length>0;if(!SONGS.length)loadStarter();
-  const bar=SONGS.length>=5;$('myBar').hidden=!bar;if(bar)drawMySorts();const list=bar?mySongs():SONGS;
-  $('myNone').hidden=!SONGS.length||list.length>0;$('myNone').textContent=S.mySort==='new'&&!MY.q?'You\u2019ve played every saved song.':'No saved song matches that.';
-  $('mine').replaceChildren(...list.map(m=>card({title:m.title,artist:m.artist,mapper:m.mapper,dur:m.dur,diffs:m.diffs,nps:m.nps,cover:coverOf(m),best:bestOf(m),open:()=>openSheet({saved:m})})));
+  const bar=SONGS.length>=5;$('myBar').hidden=!bar;$('goPl').hidden=bar;if(bar){drawMySorts();drawMyPls()}const list=bar?mySongs():SONGS;
+  $('myNone').hidden=!SONGS.length||list.length>0;$('myNone').textContent=S.mySort==='new'&&!MY.q?'You\u2019ve played every '+(MY.pl?'song in this playlist.':'saved song.'):'No saved song matches that.';
+  $('mine').replaceChildren(...list.map(m=>card({title:m.title,artist:m.artist,mapper:m.mapper,dur:m.dur,diffs:m.diffs,nps:m.nps,cover:coverOf(m),best:bestOf(m),ch:m.ch,open:()=>openSheet({saved:m})})));
 }
 
 /* ---------- starter picks on an empty home ---------- */
@@ -5145,7 +5152,7 @@ function plLink(v){
   plOpen(async on=>{let name='',rows=[];for(let p=0;p<20;p++){const j=await plGet('/playlists/id/'+m[1]+'/'+p);if(!j||!j.playlist)throw new MapError('BeatSaver has no public playlist with that link.');
     name=String(j.playlist.name||'Playlist').slice(0,80);const got=j.maps||[];rows.push(...got.map(x=>({d:x.map,want:''})));on(rows.length);if(got.length<100)break}return{name,rows}});
 }
-$('goPl').onclick=()=>{show('plist');if(PL.docs.length)plDraw()};
+$('goPl2').onclick=$('goPl').onclick=()=>{show('plist');if(PL.docs.length)plDraw()};
 $('plBack').onclick=()=>{stopPreview();show('home');settle()};
 $('plGo').onclick=()=>{$('plIn').blur();plLink($('plIn').value.trim())};
 $('plIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('plGo').click()}});
@@ -5166,6 +5173,7 @@ function togglePreview(url,btn){
 /* ---------- song sheet ---------- */
 const SH={item:null,sel:null,delArm:0};
 function openSheet(item){
+  chPick(item);
   if(S.back&&!(CH&&(item.saved?item.saved.id:item.doc.id)===CH.id)){S.level=S.back.level;S.modePicked=S.back.picked;delete S.back;if(CH)CH.set=false;SH.sel=null;save()}   // a challenge only borrows the Notes choice
   stopPreview();SH.item=item;SH.delArm=0;SH.calOk=0;$('shCal').hidden=true;$('shGo').parentElement.hidden=false;
   const m=item.saved,d=item.doc;
@@ -5267,7 +5275,8 @@ async function addSong(buf,meta){
     dur:meta.dur||Math.round(last+2),bpm:meta.bpm||m.info.bpm,nps:meta.nps||0,diffs:m.diffs.map(d=>d.name),
     cover:m.cover?new Blob([m.cover]):null,size:buf.byteLength,savedAt:Date.now(),playedAt:0,best:{},last:null,
     npsBy:meta.npsBy||Object.fromEntries(m.diffs.map(d=>[d.name,d.map.pieces/Math.max(1,meta.dur||last)])),starsBy:meta.starsBy||{},want:meta.want||'',pls:meta.pls||[]};
-  const old=byKey(rec.key);if(old){rec.best=old.best||{};rec.last=old.last||null;rec.playedAt=old.playedAt||0;if(old.lookMul)rec.lookMul=old.lookMul;rec.want=rec.want||old.want||'';rec.pls=[...new Set([...(old.pls||[]),...rec.pls])]}   // adding the same zip again keeps its scores
+  const old=byKey(rec.key);if(old){rec.best=old.best||{};rec.last=old.last||null;rec.playedAt=old.playedAt||0;if(old.lookMul)rec.lookMul=old.lookMul;rec.want=rec.want||old.want||'';if(old.ch)rec.ch=old.ch;rec.pls=[...new Set([...(old.pls||[]),...rec.pls])]}   // adding the same zip again keeps its scores
+  const wait=CHN.get(rec.id);if(wait&&rec.diffs.includes(wait.diff))rec.ch=chOf(wait);
   try{await store.putZip(rec.key,new Blob([buf],{type:'application/zip'}));await store.put(rec)}
   catch(e){if(!old)try{await store.del(rec.key)}catch{}throw new MapError(saveErr(e))}
   m.key=rec.key;if(mode==='home'&&SCR!=='results')cur=m;SONGS=SONGS.filter(s=>s.key!==rec.key);SONGS.unshift(rec);return rec;
@@ -5316,6 +5325,9 @@ $('zipIn').onchange=async e=>{
 /* ---------- results: where you missed, and practice from there ---------- */
 const STRIP=40,PS={g:null,i:0,speed:1};
 function drawStrip(g){
+  const p=g.opt,f=PS.g;                                                          // practice keeps the strip of the full run it came from
+  if(p&&f&&f.song.key===g.song.key&&f.d.name===g.d.name&&f.level===g.level&&$('rBars').children.length){PS.speed=p.speed;$('rStripT').textContent='Where you missed in the full song';$('rStrip').hidden=false;return drawPrac()}
+  $('rStripT').textContent='Where you missed';PS.g=null;
   const len=g.end,n=new Array(STRIP).fill(0);for(const t of g.bad)n[Math.max(0,Math.min(STRIP-1,Math.floor(t/len*STRIP)))]++;
   const top=Math.max(...n);$('rStrip').hidden=!top&&!g.opt;if($('rStrip').hidden)return;
   PS.g=g;PS.speed=g.opt?g.opt.speed:1;PS.i=top?n.indexOf(top):Math.min(STRIP-1,Math.round((g.opt.from+2)/len*STRIP));
@@ -5334,7 +5346,14 @@ function drawPrac(){
 $('rPrac').onclick=()=>{if(mode!=='home')return;const g=PS.g;S.level=g.level;mode='load';cur=g.song;begin(g.d,null,{from:pracFrom(),speed:PS.speed}).finally(()=>{if(mode==='load')mode='home'})};
 
 /* ---------- challenge links: #c=<BeatSaver id>.<difficulty>.<notes>.<score x100> ---------- */
-let CH=null;
+let CH=null;const CHN=new Map();                                                // CHN: challenges for songs that aren't saved yet
+const chOf=c=>({diff:c.diff,level:c.level,acc:c.acc});
+function chPick(item){                                                           // the challenge that belongs to the song being opened
+  const m=item.saved,id=m?m.id:item.doc.id;if(!id)return;
+  if(CH&&CH.id===id&&!CH.won&&!(CH.tag&&m&&!m.ch))return;
+  const c=m&&m.ch?m.ch:CHN.get(id);if(c)CH={id,...chOf(c),set:false};else if(CH&&CH.id===id)CH=null;
+}
+function chDrop(id,m){CHN.delete(id);try{const k=chRead(sessionStorage.getItem('flicksaber.challenge'));if(k&&k.id===id)chKeep('')}catch{}if(m&&m.ch){delete m.ch;store.put(m).catch(()=>{})}}
 const NNAME={3:'All',2:'Medium',1:'Fewer',0:'Fewest'};
 const pctOf=a=>a.toFixed(2)+'%';
 function chLink(id,diff,level,acc){
@@ -5359,7 +5378,7 @@ async function openChallenge(){
   }
   if(mode!=='home')return;                                                       // they started a song while it loaded
   chPend('');chKeep(h);
-  CH=c;ev('challenge-open');openSheet(saved?{saved}:{doc});
+  CH=c;CHN.set(c.id,c);if(saved)delete saved.ch;ev('challenge-open');openSheet(saved?{saved}:{doc});
 }
 const chDone=()=>{try{history.replaceState(history.state,'',location.pathname+location.search)}catch{}};
 addEventListener('hashchange',()=>openChallenge());addEventListener('online',()=>openChallenge());
@@ -5368,14 +5387,16 @@ function chSheet(m,d){
   const on=!!CH&&(m?m.id:d.id)===CH.id;$('shCh').hidden=!on;if(!on)return;
   const b=el('b',null,'Beat '+pctOf(CH.acc));const has=m?m.diffs.includes(CH.diff):stdDiffs(d.versions[0]).some(x=>dname(x.difficulty)===CH.diff);
   $('shCh').replaceChildren(b,' on '+CH.diff+' with '+NNAME[CH.level]+' notes. '+(!has?'This map no longer has that difficulty, so the challenge can\u2019t be played.':'A friend sent you this challenge.'+(S.speed!==1?' It only counts at 100% song speed, and yours is '+Math.round(S.speed*100)+'%.':'')));
+  const rm=el('button',null,'Remove challenge');rm.onclick=()=>{chDrop(CH.id,m);CH=null;openSheet(SH.item);if(SCR==='home')renderHome()};$('shCh').append(rm);
+  if(m&&has){CHN.delete(CH.id);const had=CH.tag;CH.tag=true;if(!m.ch&&!had){m.ch=chOf(CH);store.put(m).catch(()=>{});if(SCR==='home')renderHome()}}
   if(m&&!has&&S.back){S.level=S.back.level;S.modePicked=S.back.picked;delete S.back;save()}
   if(m&&has&&!CH.set){CH.set=true;SH.fresh=m.key;SH.sel=CH.diff;if(!S.back)S.back={level:S.level,picked:!!S.modePicked};S.level=CH.level;S.modePicked=true;save()}
 }
 function drawChallenge(g,acc){
   const m=g.song&&byKey(g.song.key),full=!g.opt&&g.speed===1,box=$('rCh');
-  const on=!g.opt&&CH&&m&&m.id===CH.id&&CH.diff===g.d.name&&CH.level===g.level;box.hidden=!on;
+  const on=!g.opt&&CH&&!CH.won&&m&&m.id===CH.id&&CH.diff===g.d.name&&CH.level===g.level;box.hidden=!on;
   if(on&&!full)box.replaceChildren(el('b',null,'This run didn\u2019t count.'),' You played at '+Math.round(g.speed*100)+'% speed. The challenge needs 100%, which you can set in Settings.');
-  else if(on){const won=Math.round(acc*100)>=Math.round(CH.acc*100);if(won){ev('challenge-won');chKeep('')}box.replaceChildren(el('b',null,won?'Challenge beaten!':'So close.'),won?' You got '+pctOf(acc)+' against '+pctOf(CH.acc)+'.':' You needed '+pctOf(CH.acc)+' and got '+pctOf(acc)+'.');
+  else if(on){const won=Math.round(acc*100)>=Math.round(CH.acc*100);if(won){ev('challenge-won');CH.won=true;chDrop(CH.id,m)}box.replaceChildren(el('b',null,won?'Challenge beaten!':'So close.'),won?' You got '+pctOf(acc)+' against '+pctOf(CH.acc)+'.':' You needed '+pctOf(CH.acc)+' and got '+pctOf(acc)+'.');
     if(!won&&CH.acc-acc>5)box.firstChild.textContent='Not yet.'}
   const s=$('rShare');s.hidden=!full||!m||!m.id;s.disabled=false;s.textContent='Challenge a friend';s.onclick=()=>shareChallenge(g,m,acc);
 }
@@ -5418,7 +5439,8 @@ function recordBest(g,acc){
   $('rBest').textContent=!prev?'First score on '+g.d.name+' / '+g.lv.n+'.':acc>prev.acc?'New best! Was '+prev.acc.toFixed(2)+'%.':'Best is '+prev.acc.toFixed(2)+'%.';
 }
 $('rHome').onclick=()=>{show('home');const s=(G&&G.song)||cur,m=s&&byKey(s.key);if(m)openSheet({saved:m})};
-$('rAgain').onclick=()=>{if(mode!=='home')return;mode='load';cur=G.song;begin(G.d).finally(()=>{if(mode==='load')mode='home'})};
+const again=opt=>{if(mode!=='home')return;S.level=G.level;mode='load';cur=G.song;begin(G.d,null,opt).finally(()=>{if(mode==='load')mode='home'})};
+$('rAgain').onclick=()=>again(G.opt);$('rFull').onclick=()=>again(null);
 
 /* ---------- settings ---------- */
 const SL=[['dist','Swipe distance','How far a thumb moves before it counts. Lower is quicker.',10,70,1,v=>v+' px'],
@@ -5467,7 +5489,7 @@ async function freshen(){
   for(const r of all){const m=byKey(r.key);if(!m){SONGS.push(r);continue}
     const best={...r.best};for(const k in m.best)if(!best[k]||m.best[k].acc>best[k].acc)best[k]={...m.best[k],fc:m.best[k].fc||!!(best[k]&&best[k].fc)};else if(m.best[k].fc)best[k]={...best[k],fc:true};
     if(r.pls)m.pls=[...new Set([...(m.pls||[]),...r.pls])];
-    if((r.playedAt||0)>(m.playedAt||0))Object.assign(m,{playedAt:r.playedAt,last:r.last});if(r.lookMul)m.lookMul=r.lookMul;m.best=best}
+    if((r.playedAt||0)>(m.playedAt||0))Object.assign(m,{playedAt:r.playedAt,last:r.last});if(r.lookMul)m.lookMul=r.lookMul;if(r.ch)m.ch=r.ch;else delete m.ch;m.best=best}
   const keys=new Set(all.map(r=>r.key));SONGS=SONGS.filter(m=>keys.has(m.key)||!had.has(m));
   if(pic()===was)return;SONGS.sort((a,b)=>(b.playedAt||b.savedAt)-(a.playedAt||a.savedAt));
   if(mode!=='home')return;const o=SH.item&&SH.item.saved;if(o)byKey(o.key)?drawSheetPlay():closeSheet();if(SCR==='home')renderHome();else refreshSaved();
@@ -5495,7 +5517,7 @@ matchMedia('(orientation:landscape) and (pointer:coarse) and (max-height:560px)'
   u.textContent='Updated '+(m<1?'just now':m<60?Math.round(m)+(Math.round(m)===1?' minute':' minutes')+' ago':m<1440?Math.round(m/60)+(Math.round(m/60)===1?' hour':' hours')+' ago':Math.round(m/1440)+(Math.round(m/1440)===1?' day':' days')+' ago')};tick();setInterval(tick,6e4)})();
 
 fit();
-dbOpen().then(loadSongs).catch(()=>{}).then(()=>{try{CH=chRead(sessionStorage.getItem('flicksaber.challenge'));chWait=sessionStorage.getItem('flicksaber.waiting')||''}catch{}renderHome();drawStore();openChallenge()});
+dbOpen().then(loadSongs).catch(()=>{}).then(()=>{try{CH=chRead(sessionStorage.getItem('flicksaber.challenge'));if(CH)CHN.set(CH.id,CH);chWait=sessionStorage.getItem('flicksaber.waiting')||''}catch{}renderHome();drawStore();openChallenge()});
 
 </script>
 <script>
