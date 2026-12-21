@@ -1,0 +1,10 @@
+.fuse_hidden*
+.git-rewrite/
+*.lock
+*.tmp
+*.bak
+scratch*
+mockup*
+.DS_Store
+Thumbs.db
+desktop.ini
