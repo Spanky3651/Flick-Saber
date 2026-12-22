@@ -30,7 +30,7 @@ The maps are the same ones people play in the headset, downloaded from BeatSaver
 - **Leave bombs alone.** Keep that thumb still while they pass.
 - **Chains** count as one swipe. **Arcs** are just for show, and walls are skipped.
 
-Each hit scores up to 100 points for timing and direction. Keep a combo going to multiply your score: 2x at 10, 3x at 30 and 4x at 60.
+Every Perfect scores 115, like a full cut in Beat Saber. Other hits score less, based on timing and direction. Keep a combo going to multiply your score: 2x at 10, 3x at 30 and 4x at 60.
 
 ## Features
 
