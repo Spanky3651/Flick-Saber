@@ -50,8 +50,8 @@ Every Perfect scores 115, like a full cut in Beat Saber. Other hits score less, 
 
 1. Open **[Flick Saber](https://spanky3651.github.io/Flick-Saber/?utm_source=github&utm_campaign=readme-flick-saber)** on your phone.
 2. Pick a song and save it.
-3. Calibrate when it asks. It takes about 15 seconds.
-4. Choose a difficulty and play.
+3. Choose a difficulty and press Play.
+4. Calibrate when it asks. It takes about 15 seconds, then your song is ready.
 
 You can also add a map `.zip` from your phone in Settings.
 
@@ -65,7 +65,7 @@ It plays **Standard** charts in map versions 2, 3 and 4. Maps that need Noodle E
 
 ## Privacy
 
-Your songs, scores and settings stay on your phone. The game sends anonymous counts to [GoatCounter](https://www.goatcounter.com/), with no cookies: visits, which BeatSaver songs get played, difficulty, notes setting, grade, errors, and actions like saving a song, opening a playlist, sharing a challenge or quitting early. It never sends your name, your files or the names of maps you add yourself.
+Your songs, scores and settings stay on your phone. The game sends anonymous counts to [GoatCounter](https://www.goatcounter.com/), with no cookies: visits, which BeatSaver songs get played, difficulty, notes setting, grade, errors, and actions like saving a song, opening a playlist, sharing a challenge or quitting early. It never sends your name, your files or the names of maps you add yourself. It also loads the list of Ko-fi supporters shown on the support button, without sending your songs, scores or settings.
 
 ## Built with
 
