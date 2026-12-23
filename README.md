@@ -42,6 +42,7 @@ Every Perfect scores 115, like a full cut in Beat Saber. Other hits score less, 
 - **All, Fewer or Fewest notes** - thin out a chart that is too dense for two thumbs, with a small chart showing how busy each choice is
 - **Practice any part** - pick a spot and a speed on the song's page, no full run needed
 - **Practice from your misses** - results show where in the song you missed. Pick a spot and practice from there at full speed, 80% or 60%, as many times as you like. Your misses from the full song stay on screen so you can work through them, and practice never touches your scores
+- **Easier next try** - after a rough run, results offer the same chart with fewer notes or the mapper's easier difficulty
 - **Challenge a friend** - share a picture and a link that opens the same song, difficulty and notes setting with your score to beat. The song keeps a "Beat 86.50%" tag until it's beaten
 - **Playlist import** - open a `.bplist` file, such as one from [Playlist Studio](https://spanky3651.github.io/Playlist-Studio/?utm_source=github&utm_campaign=readme-flick-saber), or paste a BeatSaver playlist link, then save the songs you want or all of them
 - **Favorites** - keep a list of maps to play in VR, with a BeatSaver link and a copy button for each map's code
@@ -72,7 +73,7 @@ It plays **Standard** charts in map versions 2, 3 and 4. Maps that need Noodle E
 
 ## Privacy
 
-Your songs, scores and settings stay on your phone. The game sends anonymous counts to [GoatCounter](https://www.goatcounter.com/), with no cookies: visits, which BeatSaver songs get played, difficulty, notes setting, grade, errors, and actions like saving a song, watching a map, adding a favorite, copying a map code, opening a playlist, sharing a challenge or quitting early. It never sends your name, your files or the names of maps you add yourself. It also loads the list of Ko-fi supporters shown on the support button, without sending your songs, scores or settings.
+Your songs, scores and settings stay on your phone. The game sends anonymous counts to [GoatCounter](https://www.goatcounter.com/), with no cookies: visits, which BeatSaver songs get played, difficulty, notes setting, grade, errors, and actions like saving a song, watching a map, adding a favorite, copying a map code, opening a playlist, sharing a challenge, picking an easier version or quitting early. It never sends your name, your files or the names of maps you add yourself. It also loads the list of Ko-fi supporters shown on the support button, without sending your songs, scores or settings.
 
 ## Built with
 
