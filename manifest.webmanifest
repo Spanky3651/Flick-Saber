@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "Flick Saber",
+  "short_name": "Flick Saber",
+  "description": "A two-thumb rhythm game that plays real Beat Saber maps from BeatSaver.",
+  "lang": "en",
+  "start_url": "./?utm_source=app&utm_campaign=installed-app",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "categories": ["games", "music"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "docs/play.jpg", "sizes": "780x1688", "type": "image/jpeg", "form_factor": "narrow", "label": "Playing a song" },
+    { "src": "docs/songs.jpg", "sizes": "780x1688", "type": "image/jpeg", "form_factor": "narrow", "label": "My songs" },
+    { "src": "docs/results.jpg", "sizes": "780x1688", "type": "image/jpeg", "form_factor": "narrow", "label": "Results and practice" }
+  ]
+}

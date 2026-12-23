@@ -4,10 +4,10 @@
 
 **A two-thumb rhythm game for your phone that plays real Beat Saber custom maps from [BeatSaver](https://beatsaver.com), in a single HTML file.**
 
-[![Live App](https://img.shields.io/badge/▶_play_now-spanky3651.github.io-1e6bff?style=flat-square&labelColor=0d1117)](https://spanky3651.github.io/Flick-Saber/?utm_source=github&utm_campaign=readme-flick-saber)
-[![No Install](https://img.shields.io/badge/install-none-ff1e3c?style=flat-square&labelColor=0d1117)](#getting-started)
+[![Live App](https://img.shields.io/badge/▶_play_now-flicksaber.com-1e6bff?style=flat-square&labelColor=0d1117)](https://flicksaber.com/?utm_source=github&utm_campaign=readme-flick-saber)
+[![No Install](https://img.shields.io/badge/install-optional-ff1e3c?style=flat-square&labelColor=0d1117)](#getting-started)
 
-### **[▶ Play on your phone](https://spanky3651.github.io/Flick-Saber/?utm_source=github&utm_campaign=readme-flick-saber)**
+### **[▶ Play on your phone](https://flicksaber.com/?utm_source=github&utm_campaign=readme-flick-saber)**
 
 | <img src="docs/play.jpg" width="200" alt="Playing a song: red and blue boxes fly down a dark arena toward two frames, with a swipe pad for each thumb" /> | <img src="docs/songs.jpg" width="200" alt="My songs: saved songs with covers, best scores and sorting" /> | <img src="docs/song.jpg" width="200" alt="A song's sheet: difficulty, how many notes to play, and box travel time" /> | <img src="docs/results.jpg" width="200" alt="Results: a chart of where you missed, with practice from that spot" /> |
 | :---: | :---: | :---: | :---: |
@@ -21,7 +21,7 @@
 
 Beat Saber maps, on your phone, played with your thumbs. Boxes fly at you in time with the music. The left pad cuts red, the right pad cuts blue, and you swipe the way each arrow points.
 
-The maps are the same ones people play in the headset, downloaded from BeatSaver. Pick a song, save it, and play. There is no account and nothing to install.
+The maps are the same ones people play in the headset, downloaded from BeatSaver. Pick a song, save it, and play. There is no account, and you don't have to install anything.
 
 ## How to play
 
@@ -48,12 +48,14 @@ Every Perfect scores 115, like a full cut in Beat Saber. Other hits score less, 
 
 ## Getting started
 
-1. Open **[Flick Saber](https://spanky3651.github.io/Flick-Saber/?utm_source=github&utm_campaign=readme-flick-saber)** on your phone.
+1. Open **[Flick Saber](https://flicksaber.com/?utm_source=github&utm_campaign=readme-flick-saber)** on your phone.
 2. Pick a song and save it.
 3. Choose a difficulty and press Play.
 4. Calibrate when it asks. It takes about 15 seconds, then your song is ready.
 
 You can also add a map `.zip` from your phone in Settings.
+
+**Want it on your home screen?** In Chrome on Android, open Settings in the game and tap **Install as an app**, or use **Add to Home screen** in Chrome's menu. The app opens full size and works offline with the songs you've saved.
 
 ## What it runs on
 
@@ -69,7 +71,7 @@ Your songs, scores and settings stay on your phone. The game sends anonymous cou
 
 ## Built with
 
-Vanilla HTML, CSS and JavaScript in one `index.html`, with no framework and no build step.
+Vanilla HTML, CSS and JavaScript in one `index.html`, with no framework and no build step. `manifest.webmanifest`, `sw.js` and `icons/` only make it installable and let it open offline.
 
 - Maps and playlists - [BeatSaver](https://beatsaver.com)
 - 3D arena - [three.js](https://threejs.org/) r170 (MIT), built into the page
