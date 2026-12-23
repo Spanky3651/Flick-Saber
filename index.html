@@ -105,10 +105,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue-text);outl
 .c.chal{color:#cfe4ff;border-color:var(--blue);background:#0d1a33}
 .c.star{color:var(--amber);border-color:#5a4416}
 /* footer */
-.nf{margin-top:auto;padding:28px 16px 8px;display:flex;flex-direction:column;align-items:center;gap:16px;border-top:1px solid var(--border)}
-.nf-brand{display:flex;align-items:center;gap:10px}.nf-brand svg{width:34px;height:34px;border-radius:8px;overflow:hidden}
-.nf-brand b{font-size:18px;font-weight:800}.nf-brand b span{color:var(--blue-text)}
-.nf-sub{font:13px var(--mono);color:var(--muted);text-align:center}
+.nf{margin-top:auto;padding:20px 16px 4px;display:flex;flex-direction:column;align-items:center;gap:16px;border-top:1px solid var(--border)}
 .nf-me{display:flex;gap:10px;width:100%;justify-content:center}
 a.credit{display:inline-flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;border:1px solid var(--border-2);border-radius:12px;background:#060607;text-decoration:none}
 a.credit img{width:42px;height:42px;border-radius:10px;border:1px solid #ffffff1f;box-shadow:0 0 12px rgba(47,140,255,.28);display:block}
@@ -126,10 +123,6 @@ a.credit .c3{font-family:var(--mono);font-size:11px;color:var(--red)}
 .nf-card .c1{font:700 9.5px var(--mono);letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
 .nf-card .c2{font-size:16px;font-weight:800;color:var(--blue-text)}.nf-card .c2.w{color:#fff}
 .nf-card .c3{font:10px var(--mono);color:var(--red-text)}
-.nf-more{display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:12px;border-top:1px solid var(--border);width:100%}
-.nf-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px}
-.nf-links a{display:flex;align-items:center;gap:6px;color:var(--blue-text);text-decoration:none;font:600 13px var(--mono)}
-.nf-links img,.nf-links svg{width:18px;height:18px;border-radius:4px}
 .nf-upd{font:12px var(--mono);color:var(--muted)}
 /* game overlays */
 #pauseBtn{position:absolute;right:10px;top:max(10px,env(safe-area-inset-top));width:48px;height:48px;padding:0;border-radius:12px;background:#000;border:1px solid var(--border-2);display:grid;place-items:center}
@@ -141,7 +134,8 @@ h2.big2{font-size:26px;font-weight:900;letter-spacing:-.01em;line-height:1.2}
 .set label{display:flex;justify-content:space-between;align-items:baseline;font-size:16px;font-weight:600}
 .set output{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;color:#cfe4ff}
 .set small{display:block;color:var(--muted);font-size:14px}
-input[type=range]{width:100%;height:40px;accent-color:var(--blue);background:transparent}
+input[type=range]{width:100%;height:40px;accent-color:var(--blue);background:transparent;touch-action:pan-y}
+.spn{border:1px solid #5a4416;border-radius:12px;background:#171204;padding:10px 12px;display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.35}.spn[hidden]{display:none}.spn span{flex:1}.spn button{flex:none;min-height:44px;padding:0 14px;border-radius:9px;border:1px solid var(--amber);background:none;color:var(--amber);font:700 15px var(--sans)}
 .tog{display:flex;gap:12px;justify-content:space-between;align-items:center;width:100%;min-height:52px;padding:0 16px;border:1px solid var(--border);border-radius:12px;background:linear-gradient(#0b0c0e,#08090a);font-weight:600;font-size:16px;text-align:left}
 .tog i{font:700 13px var(--mono);font-style:normal;color:var(--muted)}.tog[aria-pressed=true] i{color:var(--green)}
 .file{position:relative;overflow:hidden}
@@ -250,7 +244,20 @@ input[type=range]{width:100%;height:40px;accent-color:var(--blue);background:tra
 .strip{scroll-margin-bottom:92px}.strip.bare{border:0;padding:0;background:none}.strip.bare .bars{height:46px;margin:0}.strip.bare .t{margin:4px 0 0}#wBars{display:flex;align-items:flex-end;gap:2px;flex:1;height:100%}
 #wBars i.p{background:var(--blue)}#wBars i.on{background:#fff;box-shadow:none}
 .wr{display:flex;align-items:center;gap:8px}.wr .ib{width:46px;height:52px;font-size:15px;font-weight:800}.wr .ib.big{width:58px;background:var(--blue);border-color:var(--blue);color:#fff}.wr .ib.big svg{width:24px;height:24px}.wr .seg{flex:1;min-width:0}.wr .seg button{white-space:nowrap;letter-spacing:0}
-#myBar{display:flex;flex-direction:column;gap:10px}#myBar[hidden],#myPls[hidden]{display:none}#myPls button{max-width:210px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* home: jump back in, one row of pills, cover grid */
+#hero{position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--border-2);background:#0b0c0e;padding:16px}
+#hero .bg{position:absolute;inset:-30px;width:calc(100% + 60px);height:calc(100% + 60px);object-fit:cover;filter:blur(26px) saturate(1.2);opacity:.55}
+#hero .ov{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.78))}
+.hi2{position:relative;display:flex;gap:16px;align-items:center}.hi2 .hc{width:116px;height:116px;border-radius:12px;object-fit:cover;background:#14161b;flex:none;box-shadow:0 8px 24px rgba(0,0,0,.6)}.hi2>div{min-width:0;flex:1}
+.hi2 .k{font:600 12px var(--mono);letter-spacing:1px;text-transform:uppercase;color:#d3d9e4}.hi2 .t{font-size:24px;font-weight:900;line-height:1.15;margin-top:2px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere}
+.hi2 .a{color:#cfd9ee;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hi2 .s{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;line-height:1.2;margin-top:6px}.hi2 .s em{font-style:normal;color:var(--amber)}.hi2 .s.no{font-size:15px;font-weight:600;color:#cfd5e0}
+#hero .go{position:relative;display:flex;gap:10px;margin-top:16px}#hero .solid{box-shadow:none;flex:1;width:auto;min-width:0;padding:10px 8px}#hero .solid svg{width:18px;height:18px}#hero .ghost{width:auto;flex:none;background:rgba(0,0,0,.5);border-color:rgba(255,255,255,.22)}
+#myBar{display:flex;flex-direction:column;gap:12px}#myBar .in{border-radius:14px}
+.fil{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px;padding:2px 16px}.fil::-webkit-scrollbar{display:none}#myPls{display:contents}
+.fil button{flex:none;display:flex;align-items:center;gap:6px;height:44px;min-width:44px;padding:0 14px;border-radius:22px;border:1px solid var(--border-2);background:#0b0c0e;font:600 15px var(--sans);color:#cfd5e0;white-space:nowrap}.fil button svg{width:16px;height:16px;flex:none}.fil #myFind{justify-content:center;padding:0}
+.fil button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}.fil button[aria-expanded=true]{border-color:var(--blue);color:#cfe4ff}.fil button span{max-width:180px;overflow:hidden;text-overflow:ellipsis}.fil .hf{color:#ff5c78;fill:currentColor}
+.card.tile{border:0;background:none;border-radius:14px;overflow:visible}.card.tile .cv{border-radius:14px;overflow:hidden;border:1px solid var(--border)}.card.tile:active .cv{border-color:var(--blue)}.card.tile .tx{padding:8px 2px 4px}.card.tile .t{font-size:16px}.card.tile .a{color:#aab2c0}
+.card.tile .cv .best{font-size:17px;line-height:1.5}.pips{display:flex;gap:4px;margin-top:7px}.pips i{width:16px;height:5px;border-radius:3px;background:#22262e}
 #plIn{width:100%;font:500 16px var(--sans);color:var(--text);background:#08090a;border:1px solid var(--border-2);border-radius:12px;padding:0 14px;height:48px;min-width:0}
 </style>
 </head>
@@ -266,24 +273,18 @@ input[type=range]{width:100%;height:40px;accent-color:var(--blue);background:tra
       <button class="ib" id="goSearch" aria-label="Search BeatSaver"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><path d="M21 21l-4.6-4.6"/></svg></button><button class="ib" id="goSet" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></header>
     <div class="pad">
       <div class="warnbox" id="noStore" hidden>Saving isn't available in this browser mode, so songs you download will be gone when you close the game.</div>
-      <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>My songs<span class="n" id="songCount"></span></div>
-      <div id="myBar" hidden><div class="row2"><div class="in" style="flex:1;min-width:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><path d="M21 21l-4.6-4.6"/></svg><input id="myQ" type="search" placeholder="Find in My songs" aria-label="Find in My songs" autocomplete="off"></div><button class="btn ghost" id="goPl2" aria-label="Import a playlist" style="width:auto;flex:none;padding:10px 13px">+ Playlist</button></div><div class="sorts" id="mySorts"></div><div class="sorts" id="myPls" role="group" aria-label="Playlists" hidden></div></div>
+      <div id="hero" hidden></div>
+      <div class="ph" id="myHead"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>My songs<span class="n" id="songCount"></span></div>
+      <div id="myBar" hidden><div class="fil" role="group" aria-label="My songs"><button id="myAll"></button><button id="myFind" aria-label="Find in My songs" aria-expanded="false" aria-controls="myQrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="M21 21l-4.6-4.6"/></svg></button><button id="mySortB" aria-expanded="false" aria-controls="mySorts"></button><div id="myPls"></div><button id="goPl2" aria-label="Import a playlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Playlist</button></div>
+        <div class="in" id="myQrow" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7.5"/><path d="M21 21l-4.6-4.6"/></svg><input id="myQ" type="search" placeholder="Find in My songs" aria-label="Find in My songs" autocomplete="off"></div>
+        <div class="sorts" id="mySorts" role="group" aria-label="Sort by" hidden></div></div>
       <div class="grid2" id="mine"></div><p class="note" id="myNone" style="text-align:center" hidden>No saved song matches that.</p>
       <div id="mineEmpty" class="starter" hidden><div class="st-h"><b>Pick a song to start</b><span>Swipe the boxes in time with the music, one thumb for each color. Real Beat Saber maps, free.</span></div><div class="grid2" id="starter"></div><p class="note" id="stNote" style="text-align:center;margin:0"></p><div class="err" id="stErr" hidden></div><button class="btn solid" id="stRetry" hidden>Try again</button><button class="btn ghost" id="emptySearch"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><path d="M21 21l-4.6-4.6"/></svg>Search for any song</button></div>
       <button class="btn ghost" id="goPl">Import a playlist</button>
     </div>
     <footer class="nf">
-      <div class="nf-brand"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#08090c"/><path d="M8.06 30.33A24 24 0 0 1 51.90 18.58" stroke="#ff2740" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M55.94 33.67A24 24 0 0 1 12.10 45.42" stroke="#2f7bff" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="32" cy="32" r="13.8" fill="#fff"/><path d="M24.2 35.6L32 26.4L39.8 35.6" stroke="#08090c" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg><b>Flick <span>Saber</span></b></div>
-      <div class="nf-sub">Map data &copy; BeatSaver &middot; Two thumbs, real maps</div>
       <div class="nf-me"><a class="credit" href="https://beatleader.com/u/msploit" target="_blank" rel="noopener" title="MSploit on BeatLeader"><img src="data:image/jpeg;base64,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" alt="MSploit"><span class="ctxt"><span class="c1">Developed by</span><span class="c2">MSploit</span><span class="c3">beatleader.com &#8599;</span></span></a><a class="kofi-support" href="https://ko-fi.com/msploit21?utm_source=flick-saber&amp;utm_medium=support-button" target="_blank" rel="noopener" title="Support MSploit on Ko-fi"><span class="kofi-heart">&#10084;&#65039;</span>Support me</a></div>
-      <div class="nf-more"><span class="lbl">More tools</span>
-        <div class="nf-links">
-          <a href="https://spanky3651.github.io/Playlist-Studio/?utm_source=flick-saber&amp;utm_campaign=footer-flick-saber" target="_blank" rel="noopener"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" fill="#08090c"/><path d="M8.06 30.33A24 24 0 0 1 51.90 18.58" stroke="#ff2740" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M55.94 33.67A24 24 0 0 1 12.10 45.42" stroke="#2f7bff" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="32" cy="32" r="13.8" fill="#fff"/><path d="M28.12 24.24L40.05 32L28.12 39.76Z" fill="#08090c"/></svg>Playlist Studio</a>
-          <a href="https://spanky3651.github.io/HSV-Config-Generator/?utm_source=flick-saber&amp;utm_campaign=footer-flick-saber" target="_blank" rel="noopener"><img src="data:image/png;base64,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" alt="">HSV Generator</a>
-          <a href="https://beatsabergames.com/?utm_source=flick-saber&amp;utm_medium=footer&amp;utm_campaign=site" target="_blank" rel="noopener"><img src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><defs><radialGradient id='tg' cx='.3' cy='.25' r='.9'><stop offset='0' stop-color='%2312151d'/><stop offset='1' stop-color='%23000'/></radialGradient></defs><rect width='64' height='64' fill='url(%23tg)'/><g transform='rotate(-9 22 34)'><rect x='8' y='20' width='27' height='27' rx='6' fill='%23ff2740'/><path d='M13.5 26.5 L30.5 26.5 L22 34.5 Z' fill='%23ffffff' stroke='%23ffffff' stroke-width='2' stroke-linejoin='round'/></g><g transform='rotate(11 42 31)'><rect x='29' y='17' width='27' height='27' rx='6' fill='%232f7bff' stroke='%2308090c' stroke-width='2.6'/><circle cx='36.5' cy='24.5' r='2.4' fill='%23ffffff'/><circle cx='48.5' cy='24.5' r='2.4' fill='%23ffffff'/><circle cx='36.5' cy='36.5' r='2.4' fill='%23ffffff'/><circle cx='48.5' cy='36.5' r='2.4' fill='%23ffffff'/></g></svg>" alt="">Beat Saber Games</a>
-        </div>
-        <div class="updrow"><span class="nf-upd" id="footUpdated" data-updated="2026-12-23T17:45Z">Updated recently</span><span class="nf-cdot" id="footCdot" hidden>&middot;</span><span class="foot-count" id="footCount" hidden></span></div>
-      </div>
+      <div class="updrow"><span class="nf-upd" id="footUpdated" data-updated="2026-12-23T18:10Z">Updated recently</span><span class="nf-cdot" id="footCdot" hidden>&middot;</span><span class="foot-count" id="footCount" hidden></span></div>
     </footer>
   </section>
 
@@ -333,6 +334,7 @@ input[type=range]{width:100%;height:40px;accent-color:var(--blue);background:tra
       <div class="trow"><div><div class="lbl">Box travel time</div><b id="shLook">-</b> <span class="note" id="shLookSrc"></span></div><button class="ib" id="lkMinus" aria-label="Faster boxes">&minus;</button><button class="ib" id="lkPlus" aria-label="Slower boxes">+</button><button class="ib" id="lkAuto" style="width:auto;padding:0 12px;font-size:14px">Auto</button></div>
       <div class="warnbox" id="shCal" hidden><b>Calibrate first?</b> It takes 15 seconds and lines the boxes up with your speaker or headphones. Bluetooth headphones need it most.<div class="row2" style="margin-top:10px"><button class="btn ghost" id="calSkip">Play anyway</button><button class="btn solid" id="calNow" style="min-height:48px;font-size:16px">Calibrate</button></div></div>
       <div class="strip" id="shPz" hidden><div class="lbl">Practice from</div><div class="bars" id="pzBars"></div><div class="t"><span>0:00</span><span id="pzMid"></span><span id="pzEnd"></span></div><div class="seg" id="pzSpeed" role="group" aria-label="Practice speed" style="margin-bottom:10px"></div><button class="btn ghost" id="pzGo"></button></div>
+      <div class="spn" id="shSp" hidden><span id="shSpT"></span><button id="shSpB">Set to 100%</button></div>
       <div class="row2 act"><button class="ib btn warn" id="shDel" aria-label="Delete song" style="width:54px;padding:0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6M10 11v6M14 11v6"/></svg></button><button class="btn ghost" id="shPrac" aria-expanded="false" aria-controls="shPz">Practice</button><button class="btn solid" id="shGo">Play</button></div>
     </div>
   </section>
@@ -4323,6 +4325,7 @@ const DEF={dist:20,tol:60,look:1.8,speed:1,level:3,side:true,offset:0,sound:true
 const KEY='flickfall.settings.3',OLD=['flickfall.settings.2','flickfall.settings'];
 let S={...DEF};
 try{S={...DEF,...JSON.parse(localStorage.getItem(KEY)||JSON.stringify({offset:+JSON.parse(OLD.map(k=>localStorage.getItem(k)).find(Boolean)||'{}').offset||0}))}}catch{}
+if(!S.spdOk){S.speed=1;S.spdOk=1}   // once: scrolling Settings used to be able to slow the song by accident
 let sRaw=null;try{sRaw=localStorage.getItem(KEY)}catch{}
 const save=()=>{try{const t=JSON.stringify(S);localStorage.setItem(KEY,t);sRaw=t}catch{}};
 if(!S.vib2){S.vib=true;S.vib2=1;save()}
@@ -5058,13 +5061,14 @@ addEventListener('popstate',()=>{
 const bestKey=(n,l,sp=S.speed)=>n+'|'+l+(sp<1?'@'+Math.round(sp*100):'');
 function bestOf(m){let b=null;for(const[k,v]of Object.entries(m.best||{}))if(!k.includes('@')&&(!b||v.acc>b.acc))b={acc:v.acc,fc:v.fc,notes:NNAME[+k.split('|')[1]]||''};return b}   // full speed only
 function card(o){
-  const c=el('button','card'),cv=el('div','cv'),img=el('img');img.alt='';img.loading='lazy';img.decoding='async';
+  const c=el('button','card'+(o.tile?' tile':'')),cv=el('div','cv'),img=el('img');img.alt='';img.loading='lazy';img.decoding='async';
   if(o.cover)img.src=o.cover;cv.append(img);
-  if(o.best){const s=el('span','best',o.best.acc.toFixed(1)+'%');s.append(el('small',null,o.best.notes+(o.best.fc?' FC':'')));s.title='Best score, '+o.best.notes+' notes'+(o.best.fc?', full combo':'');cv.append(s)}
+  if(o.best){const s=el('span','best',o.best.acc.toFixed(1)+'%');{const x=[o.tile&&o.best.notes==='All'?'':o.best.notes,o.best.fc?'FC':''].filter(Boolean).join(' ');if(x)s.append(el('small',null,x))}s.title='Best score, '+o.best.notes+' notes'+(o.best.fc?', full combo':'');cv.append(s)}
   if(o.fav){const h=el('span','fv');h.innerHTML=HEART;h.title='Favorite';cv.append(h)}
   if(o.saved)cv.append(el('span','sv','SAVED'));
   if(o.dl){const p=el('button','pv dl'+(o.saved?' done':''));p.setAttribute('aria-label',(o.saved?'Saved: ':'Download ')+o.title);p.innerHTML=o.saved?CHECK_ICON:ICON.dl;
     p.onclick=e=>{e.stopPropagation();if(p.classList.contains('done'))return o.open();if(!p.classList.contains('busy'))o.dl(p,cv)};cv.append(p)}
+  if(o.tile){const tx=el('div','tx');tx.append(el('div','t',o.title),el('div','a',o.artist||'Unknown artist'));if(o.ch){const h=el('div','chips');h.append(chip('Beat '+pctOf(o.ch.acc),'chal'));tx.append(h)}tx.append(pips(o.diffs));c.append(cv,tx);c.onclick=o.open;return c}
   const tx=el('div','tx');tx.append(el('div','t',o.title),el('div','a',o.artist||'Unknown artist'),el('div','m','by '+(o.mapper||'unknown')));
   const ch=el('div','chips');if(o.ch)ch.append(chip('Beat '+pctOf(o.ch.acc),'chal'));ch.append(chip(fmt(o.dur)));
   for(const d of DORDER)if(o.diffs.includes(d))ch.append(chip(DCHIP[d][0],DCHIP[d][1]));
@@ -5073,6 +5077,8 @@ function card(o){
   if(o.rate){const c=chip('','rate');c.innerHTML=THUMB;c.append(Math.round(o.rate*100)+'%');c.title='BeatSaver rating';ch.append(c)}
   tx.append(ch);c.append(cv,tx);c.onclick=o.open;return c;
 }
+const DCOL={Easy:'#3ce08c',Normal:'#4d8dff',Hard:'#ffa23d',Expert:'#ff4d6d','Expert+':'#d94bff'};
+function pips(ds){const p=el('div','pips');p.setAttribute('role','img');p.setAttribute('aria-label',DORDER.filter(d=>ds.includes(d)).join(', '));for(const d of DORDER){const i=el('i');if(ds.includes(d))i.style.background=DCOL[d];p.append(i)}return p}
 const THUMB='<svg viewBox="0 0 24 24" fill="currentColor" role="img" aria-label="Rating"><path d="M2 10h4v11H2zM8 21V10l4.5-8c1.7 0 2.7 1.3 2.3 3l-.8 4H20c1.4 0 2.3 1.2 2 2.5l-1.8 7.5c-.3 1.2-1.2 2-2.4 2z"/></svg>';
 const MY={q:'',pl:''},MYSORT=[['recent','Recent'],['name','A to Z'],['best','Best score'],['easy','Easiest'],['new','Not played']];
 const nameOf=m=>String(m.title||'').replace(/^[^\p{L}\p{N}]+/u,'');
@@ -5087,21 +5093,41 @@ function mySongs(){
   else if(k==='new')a=a.filter(m=>!m.playedAt);
   return a;
 }
-function drawMySorts(){$('mySorts').replaceChildren(...MYSORT.map(([k,n])=>{const b=el('button',null,n);b.setAttribute('aria-pressed',(S.mySort||'recent')===k);b.onclick=()=>{S.mySort=k;save();renderHome()};return b}))}
+function drawMySorts(){$('mySorts').replaceChildren(...MYSORT.map(([k,n])=>{const b=el('button',null,n);b.setAttribute('aria-pressed',(S.mySort||'recent')===k);b.onclick=()=>{S.mySort=k;save();MY.sort=false;renderHome();$('mySortB').focus({preventScroll:true})};return b}));
+  const b=$('mySortB'),n=(MYSORT.find(x=>x[0]===S.mySort)||MYSORT[0])[1];b.innerHTML=CHEV;b.prepend(n);b.setAttribute('aria-label','Sort: '+n);b.setAttribute('aria-expanded',!!MY.sort);$('mySorts').hidden=!MY.sort;
+  $('myFind').setAttribute('aria-expanded',!!MY.find);$('myQrow').hidden=!MY.find}
+const CHEV='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+$('mySortB').onclick=()=>{MY.sort=!MY.sort;drawMySorts()};
+$('myFind').onclick=()=>{MY.find=!MY.find;if(!MY.find){MY.q='';$('myQ').value=''}renderHome();if(MY.find)$('myQ').focus()};
+$('myAll').onclick=()=>{MY.pl='';renderHome()};
 const FAV='\u0000fav';                                                            // can't clash with a playlist's name
 function drawMyPls(){
   const favs=SONGS.some(m=>m.fav),names=[...new Set(SONGS.flatMap(m=>m.pls||[]))].filter(Boolean).sort((a,b)=>a.localeCompare(b,undefined,{sensitivity:'base',numeric:true}));if(MY.pl===FAV?!favs:!names.includes(MY.pl))MY.pl='';
-  $('myPls').hidden=!names.length&&!favs;$('myPls').replaceChildren(...['',...(favs?[FAV]:[]),...names].map(n=>{const b=el('button',null,n===FAV?'\u2665 Favorites':n||'All songs');b.setAttribute('aria-pressed',MY.pl===n);b.onclick=()=>{MY.pl=MY.pl===n?'':n;renderHome()};return b}));
+  $('myAll').textContent='All '+SONGS.length;$('myAll').setAttribute('aria-pressed',!MY.pl);
+  $('myPls').replaceChildren(...[...(favs?[FAV]:[]),...names].map(n=>{const b=el('button');if(n===FAV){b.innerHTML=HEART;b.firstChild.classList.add('hf')}b.append(el('span',null,n===FAV?'Favorites':n));b.setAttribute('aria-pressed',MY.pl===n);b.onclick=()=>{MY.pl=MY.pl===n?'':n;renderHome()};return b}));
 }
 $('myQ').addEventListener('input',()=>{MY.q=$('myQ').value.trim();renderHome()});
 $('myQ').addEventListener('keydown',e=>{if(e.key==='Enter')$('myQ').blur()});
+// the last song played, ready to go again at the same difficulty
+function drawHero(){
+  const m=SONGS.reduce((a,b)=>b.playedAt&&b.playedAt>(a?a.playedAt:0)?b:a,null),h=$('hero'),ds=m&&DORDER.filter(n=>m.diffs.includes(n)),ch=m&&m.ch&&ds.includes(m.ch.diff)?m.ch:null,
+    d=m&&(ch?ch.diff:m.last&&ds.includes(m.last.diff)?m.last.diff:ds[ds.length>>1]);
+  h.hidden=!d||!!MY.find;if(h.hidden)return h.replaceChildren();
+  const lv=ch?ch.level:S.back?S.back.level:S.level,b=m.best&&m.best[bestKey(d,lv===2?3:lv)],src=coverOf(m),im=c=>{const i=el('img',c);i.alt='';if(src)i.src=src;return i},
+    row=el('div','hi2'),tx=el('div'),go=el('div','go'),play=el('button','btn solid'),alt=el('button','btn ghost','Change'),open=()=>{SH.sel=d;openSheet({saved:m})};
+  tx.append(el('div','k','Last played'),el('div','t',m.title.replace(/\s*[(\[](?:feat|ft)[. ].*$/i,'')||m.title),el('div','a',m.artist||'Unknown artist'));
+  if(b){const s=el('div','s',b.acc.toFixed(1)+'% ');s.append(el('em',null,b.fc?'FC':GRADE(b.acc)));tx.append(s)}else tx.append(el('div','s no','No score on '+d+' yet'));
+  if(ch){const c=el('div','chips');c.append(chip('Beat '+pctOf(ch.acc),'chal'));tx.append(c)}
+  row.append(im('hc'),tx);play.innerHTML='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>';play.append(playTxt(d));play.setAttribute('aria-label','Play '+m.title+' on '+d);alt.setAttribute('aria-label','Change difficulty or notes for '+m.title);
+  play.onclick=()=>{open();goPlay()};alt.onclick=open;go.append(play,alt);h.replaceChildren(...(src?[im('bg'),el('div','ov')]:[]),row,go);
+}
 function renderHome(){
   $('noStore').hidden=DB.ok;
   $('songCount').textContent=SONGS.length?SONGS.length+(SONGS.length===1?' song':' songs'):'';
   $('mineEmpty').hidden=SONGS.length>0;if(!SONGS.length)loadStarter();
-  const bar=SONGS.length>=5||SONGS.some(m=>m.fav);$('myBar').hidden=!bar;$('goPl').hidden=bar;if(bar){drawMySorts();drawMyPls()}const list=bar?mySongs():SONGS;
+  const bar=SONGS.length>=5||SONGS.some(m=>m.fav);$('myBar').hidden=!bar;$('goPl').hidden=bar;$('myHead').hidden=bar||!SONGS.length;if(bar){drawMySorts();drawMyPls()}else MY.find=MY.sort=false;drawHero();const list=bar?mySongs():SONGS;
   $('myNone').hidden=!SONGS.length||list.length>0;$('myNone').textContent=S.mySort==='new'&&!MY.q?'You\u2019ve played every '+(MY.pl===FAV?'favorite.':MY.pl?'song in this playlist.':'saved song.'):'No saved song matches that.';
-  $('mine').replaceChildren(...list.map(m=>card({title:m.title,artist:m.artist,mapper:m.mapper,dur:m.dur,diffs:m.diffs,nps:m.nps,cover:coverOf(m),best:bestOf(m),ch:m.ch,fav:m.fav,open:()=>openSheet({saved:m})})));
+  $('mine').replaceChildren(...list.map(m=>card({title:m.title,artist:m.artist,mapper:m.mapper,dur:m.dur,diffs:m.diffs,nps:m.nps,cover:coverOf(m),best:bestOf(m),ch:m.ch,fav:m.fav,tile:true,open:()=>openSheet({saved:m})})));
 }
 
 /* ---------- starter picks on an empty home ---------- */
@@ -5112,7 +5138,7 @@ const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a
 const quit=ms=>AbortSignal.timeout?AbortSignal.timeout(ms):undefined;      // give up on a connection that never answers
 const easyDoc=d=>okDoc(d)&&stdDiffs(d.versions[0]).some(x=>x.difficulty==='Easy'||x.difficulty==='Normal');
 const okDoc=d=>d&&d.versions&&d.versions[0]&&stdDiffs(d.versions[0]).length;
-function drawStarter(){if($('starter').querySelector('.dl.busy'))return;$('starter').replaceChildren(...ST.docs.map(resultCard))}
+function drawStarter(){if($('starter').querySelector('.dl.busy'))return;$('starter').replaceChildren(...ST.docs.map(d=>resultCard(d,true)))}
 async function loadStarter(){
   if(ST.docs){drawStarter();return}
   if(ST.busy)return;ST.busy=true;$('stErr').hidden=true;$('stRetry').hidden=true;$('stNote').textContent='Loading popular songs...';
@@ -5157,7 +5183,7 @@ function drawFlt(){
 function drawSorts(){const go=()=>{SR.q=$('q').value.trim();if(PLRE.test(SR.q)){$('plIn').value=SR.q;show('plist');plLink(SR.q);SR.q='';return}runSearch(true)};const rk=el('button',null,'\u2605 Ranked');rk.setAttribute('aria-pressed',SR.ranked);rk.onclick=()=>{SR.ranked=!SR.ranked;drawSorts();go()};
   const fb=el('button',null,'Filters'+(flN()?' ('+flN()+')':''));fb.setAttribute('aria-pressed',flN()>0);fb.setAttribute('aria-expanded',!!SR.open);fb.setAttribute('aria-controls','flt');fb.onclick=()=>{SR.open=!SR.open;drawSorts()};drawFlt();
   $('sorts').replaceChildren(fb,rk,...SORTS.map(([k,n])=>{const b=el('button',null,n);b.setAttribute('aria-pressed',SR.sort===k);b.onclick=()=>{SR.sort=k;drawSorts();go()};return b}))}
-function openSearch(){MY.q=MY.pl='';$('myQ').value='';show('search');if(!SR.ran)runSearch(true)}
+function openSearch(){MY.q=MY.pl='';MY.find=MY.sort=false;$('myQ').value='';show('search');if(!SR.ran)runSearch(true)}
 const stdDiffs=v=>(v.diffs||[]).filter(d=>d.characteristic==='Standard'&&!d.ne&&!d.me);
 async function runSearch(reset){
   if(reset){SR.page=0;SR.docs=[];SR.end=false;SR.hidden=0;SR.tries=0;SR.goal=6;$('res').replaceChildren();window.scrollTo?.(0,0);$('search').scrollTop=0}
@@ -5189,9 +5215,9 @@ async function runSearch(reset){
     $('sNote').textContent='';$('sErr').textContent=e instanceof MapError?'No BeatSaver map has that key.':/^http/.test(e&&e.message)?'BeatSaver is having trouble right now. Try again in a minute.':'Could not reach BeatSaver. Check your connection, then try again.';$('sErr').hidden=false;$('more').hidden=false;$('more').textContent='Try again';
   }finally{if(my===SR.token){SR.busy=false;if(more)runSearch(false)}}
 }
-function resultCard(d){
+function resultCard(d,tile){
   const v=d.versions[0],sd=stdDiffs(v),key=String(v.hash||'').toLowerCase();
-  return card({title:d.metadata.songName||d.name,artist:d.metadata.songAuthorName,mapper:d.metadata.levelAuthorName,dur:d.metadata.duration,
+  return card({tile:tile===true,title:d.metadata.songName||d.name,artist:d.metadata.songAuthorName,mapper:d.metadata.levelAuthorName,dur:d.metadata.duration,
     diffs:sd.map(x=>dname(x.difficulty)),nps:d.flHit?d.flHit.nps||0:Math.max(...sd.map(x=>x.nps||0)),stars:d.flHit?starOf(d.flHit):Math.max(0,...sd.map(starOf)),rate:d.stats&&(d.stats.upvotes||0)+(d.stats.downvotes||0)>=5?d.stats.score:0,cover:v.coverURL,saved:!!byKey(key),
     open:()=>{const m=byKey(key);if(m&&d.flHit&&m.diffs.includes(dname(d.flHit.difficulty))){SH.sel=dname(d.flHit.difficulty);SH.fresh=SH.wantFor=m.key}openSheet(m?{saved:m}:{doc:d})},
     dl:(btn,cv)=>{const first=!SONGS.length;btn.classList.add('busy');btn.innerHTML='';btn.style.setProperty('--p','4%');
@@ -5343,7 +5369,7 @@ function drawSheetPlay(){
     hp.replaceChildren('Want the mapper\u2019s own easier chart? ',bn,m.npsBy&&m.npsBy[easier]?' is '+m.npsBy[easier].toFixed(1)+' NPS.':'.')}
   {const nj=d&&njsOf(d.name,d.njs);drawFacts($('shFacts'),d?{njs:nj,hjd:hjdSec(cur.info.bpm,nj,d.off),walls:d.map.walls.length,bombs:d.map.bombs.length}:null)}if(SH.prep)drawPrep();
   $('shLook').textContent=d?lookFor(d,S.level).toFixed(2)+' s':'-';$('shLookSrc').textContent=d?((m.lookMul||1)===1?'from the map\u2019s speed':'your setting for this song'):'';
-  $('shGo').disabled=false;$('shGo').textContent='Play '+SH.sel;
+  $('shGo').disabled=false;$('shGo').textContent=playTxt(SH.sel);$('shSp').hidden=S.speed===1;$('shSpT').textContent='Song speed is set to '+Math.round(S.speed*100)+'%, so it will sound slow.';
   if(m&&!d&&SH.loading!==m.key){SH.loading=m.key;ensureCur(m).then(()=>{if(SH.loading===m.key)SH.loading=0;if(SH.item&&SH.item.saved===m&&cur&&cur.key===m.key&&cur.diffs.some(x=>x.name===SH.sel))drawSheetPlay()},()=>{if(SH.loading===m.key)SH.loading=0})}
   SH.delArm=0;$('shDel').innerHTML=ICON.trash;$('shDel').style.width='54px';$('shDel').style.padding='0';
 }
@@ -5402,8 +5428,10 @@ async function goPlay(opt){
   const still=()=>!!SH.item&&SH.item.saved===m;
   try{const c=await ensureCur(m);if(!still())return;cur=c;const d=c.diffs.find(x=>x.name===SH.sel);if(!d)throw new MapError(SH.sel+' could not be loaded from this map.');await begin(d,still,opt||undefined)}
   catch(e){if(still())fail(msg(e)||'This song could not be loaded.')}
-  finally{if(mode==='load'){mode='home';settle()}if(!$('sheet').hidden){$('shGo').disabled=false;$('shGo').textContent='Play '+SH.sel}}
+  finally{if(mode==='load'){mode='home';settle()}if(!$('sheet').hidden){$('shGo').disabled=false;$('shGo').textContent=playTxt(SH.sel)}}
 }
+const playTxt=d=>'Play '+d+(S.speed<1?' at '+Math.round(S.speed*100)+'%':'');
+$('shSpB').onclick=()=>{S.speed=1;save();drawSheetPlay();if(SCR==='home')renderHome();$('shGo').focus({preventScroll:true})};
 $('shGo').onclick=()=>goPlay();
 // practice without finishing a run first: pick a spot on the song's own strip
 const PB=40;
@@ -5736,7 +5764,9 @@ function drawTune(){
   $('sliders').replaceChildren(...SL.map(([k,n,help,a,b,st,f])=>{
     const d=el('div'),l=el('label'),o=el('output'),i=el('input'),s=el('small',null,help);
     i.type='range';i.id='s-'+k;i.min=a;i.max=b;i.step=st;i.value=S[k];l.htmlFor=i.id;l.append(n,o);o.textContent=f(S[k]);
-    i.oninput=()=>{S[k]=+i.value;o.textContent=f(S[k]);save()};if(k==='vibStr')i.onchange=()=>buzz('test');d.append(l,i,s);return d}));
+    i.oninput=()=>{S[k]=+i.value;o.textContent=f(S[k]);save()};
+    let was=null;i.addEventListener('pointerdown',()=>{was=S[k]});i.addEventListener('pointerup',()=>{was=null});   // the page took the touch to scroll: put the setting back
+    i.addEventListener('pointercancel',()=>{if(was==null)return;const v=was;was=null;const fix=()=>{i.value=v;i.oninput()};fix();setTimeout(fix,60)});if(k==='vibStr')i.onchange=()=>buzz('test');d.append(l,i,s);return d}));
   $('tFull').hidden=APP;
   for(const[id,k]of[['tSide','side'],['tHelper','helper'],['tSound','sound'],['tVib','vib'],['tFull','full'],['tArena','arena3']]){const b=$(id);const on=k==='arena3'?S[k]!==false&&!!A3:k==='helper'?S[k]!==false:!!S[k];b.setAttribute('aria-pressed',on);b.querySelector('i').textContent=on?'ON':'OFF';b.onclick=()=>{if(k==='arena3'&&!A3)return toast('This browser can\u2019t show 3D.');S[k]=!on;save();drawTune();if(k==='vib')buzz('test');if(k==='side')fit();if(k==='arena3'){S.gfxQ=0;if(A3)A3.quality(0);$('g3').hidden=!use3();fit()}if(k==='full'){if(S.full)goFull();else if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})}}}
   drawStore();
@@ -5749,7 +5779,7 @@ let tuneBack='home';
 const openTune=b=>{tuneBack=b;drawTune();show('tune')};
 $('goSet').onclick=()=>openTune('home');$('tune2').onclick=()=>openTune('paused');
 $('tDone').onclick=()=>{show(tuneBack);if(tuneBack==='home')settle()};
-$('tReset').onclick=()=>{S={...DEF,back:S.back,offset:S.offset,level:S.level,calDone:S.calDone,calSkip:S.calSkip,calLat:S.calLat,modePicked:S.modePicked,vib2:S.vib2,notes2:S.notes2,howto:S.howto,mySort:S.mySort,flt:S.flt};save();drawTune();if(A3)A3.quality(0);$('g3').hidden=!use3();fit()};
+$('tReset').onclick=()=>{S={...DEF,back:S.back,offset:S.offset,level:S.level,calDone:S.calDone,calSkip:S.calSkip,calLat:S.calLat,modePicked:S.modePicked,vib2:S.vib2,notes2:S.notes2,howto:S.howto,mySort:S.mySort,flt:S.flt,spdOk:1};save();drawTune();if(A3)A3.quality(0);$('g3').hidden=!use3();fit()};
 $('calBtn').onclick=calOpen;$('calGo').onclick=calStart;$('calBack').onclick=calEnd;$('calRe').onclick=calStart;$('calAgain').onclick=calStart;$('calOk').onclick=calEnd;$('calMinus').onclick=()=>calNudge(-10);$('calPlus').onclick=()=>calNudge(10);
 $('goSearch').onclick=openSearch;$('emptySearch').onclick=openSearch;
 $('sBack').onclick=()=>{stopPreview();show('home');settle()};

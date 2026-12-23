@@ -46,6 +46,7 @@ Every Perfect scores 115, like a full cut in Beat Saber. Other hits score less, 
 - **Challenge a friend** - share a picture and a link that opens the same song, difficulty and notes setting with your score to beat. The song keeps a "Beat 86.50%" tag until it's beaten
 - **Playlist import** - open a `.bplist` file, such as one from [Playlist Studio](https://spanky3651.github.io/Playlist-Studio/?utm_source=github&utm_campaign=readme-flick-saber), or paste a BeatSaver playlist link, then save the songs you want or all of them
 - **Favorites** - keep a list of maps to play in VR, with a BeatSaver link and a copy button for each map's code
+- **Jump back in** - your last song sits at the top of the main page with your score, one tap from playing it again
 - **My songs** - covers, best scores, full combos, search, sorting, and a button for each playlist you've imported. Songs and scores are kept on your phone
 - **3D arena** - built with three.js, with light towers, lasers and a mirror floor that react to the beat. It lowers its own quality on slower phones, or you can switch it off
 - **Guided calibration** - tap along to 16 clicks, then check that a flashing box lines up with the sound. Bluetooth headphones need this most
