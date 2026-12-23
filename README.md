@@ -28,18 +28,23 @@ The maps are the same ones people play in the headset, downloaded from BeatSaver
 - **Swipe the way the arrow points**, right as the box reaches its frame. Swipe back and forth without lifting your thumb.
 - **Tap the dots.** A swipe in any direction works too.
 - **Leave bombs alone.** Keep that thumb still while they pass.
-- **Chains** count as one swipe. **Arcs** are just for show, and walls are skipped.
+- **Chains** count as one swipe. **Arcs** are just for show, and walls only appear in the map view.
+- **Crossovers** start in their real lane, then slide across to their own color's side, so each thumb keeps its own pad.
 
-Every Perfect scores 115, like a full cut in Beat Saber. Other hits score less, based on timing and direction. Keep a combo going to multiply your score: 2x at 10, 3x at 30 and 4x at 60.
+Every Perfect scores 115, like a full cut in Beat Saber. Other hits score less, based on timing and direction, so your percentage here won't match your Beat Saber accuracy. Keep a combo going to multiply your score: 2x at 10, 3x at 30 and 4x at 60.
 
 ## Features
 
-- **BeatSaver search** - find any song by name, artist, mapper, map key or link, sort by top rated, newest or curated, and show ranked maps only
+- **BeatSaver search** - find any song by name, artist, mapper, map key or link, sort by top rated, newest or curated, and show ranked maps only. Filter by difficulty, BeatLeader stars, notes per second and length
+- **Watch the real map** - see a map before you play it in VR, with its real lanes, rows, walls, bombs and speed. Scrub to any part, slow it down, and practice from there
+- **Map facts** - NJS, reaction time, walls and bombs for every difficulty
 - **Good first songs** - an empty library starts you off with popular songs that have easy charts
 - **All, Fewer or Fewest notes** - thin out a chart that is too dense for two thumbs, with a small chart showing how busy each choice is
+- **Practice any part** - pick a spot and a speed on the song's page, no full run needed
 - **Practice from your misses** - results show where in the song you missed. Pick a spot and practice from there at full speed, 80% or 60%, as many times as you like. Your misses from the full song stay on screen so you can work through them, and practice never touches your scores
 - **Challenge a friend** - share a picture and a link that opens the same song, difficulty and notes setting with your score to beat. The song keeps a "Beat 86.50%" tag until it's beaten
 - **Playlist import** - open a `.bplist` file, such as one from [Playlist Studio](https://spanky3651.github.io/Playlist-Studio/?utm_source=github&utm_campaign=readme-flick-saber), or paste a BeatSaver playlist link, then save the songs you want or all of them
+- **Favorites** - keep a list of maps to play in VR, with a BeatSaver link and a copy button for each map's code
 - **My songs** - covers, best scores, full combos, search, sorting, and a button for each playlist you've imported. Songs and scores are kept on your phone
 - **3D arena** - built with three.js, with light towers, lasers and a mirror floor that react to the beat. It lowers its own quality on slower phones, or you can switch it off
 - **Guided calibration** - tap along to 16 clicks, then check that a flashing box lines up with the sound. Bluetooth headphones need this most
@@ -67,7 +72,7 @@ It plays **Standard** charts in map versions 2, 3 and 4. Maps that need Noodle E
 
 ## Privacy
 
-Your songs, scores and settings stay on your phone. The game sends anonymous counts to [GoatCounter](https://www.goatcounter.com/), with no cookies: visits, which BeatSaver songs get played, difficulty, notes setting, grade, errors, and actions like saving a song, opening a playlist, sharing a challenge or quitting early. It never sends your name, your files or the names of maps you add yourself. It also loads the list of Ko-fi supporters shown on the support button, without sending your songs, scores or settings.
+Your songs, scores and settings stay on your phone. The game sends anonymous counts to [GoatCounter](https://www.goatcounter.com/), with no cookies: visits, which BeatSaver songs get played, difficulty, notes setting, grade, errors, and actions like saving a song, watching a map, adding a favorite, copying a map code, opening a playlist, sharing a challenge or quitting early. It never sends your name, your files or the names of maps you add yourself. It also loads the list of Ko-fi supporters shown on the support button, without sending your songs, scores or settings.
 
 ## Built with
 
