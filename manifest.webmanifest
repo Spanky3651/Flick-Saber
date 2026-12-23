@@ -6,7 +6,7 @@
   "lang": "en",
   "start_url": "./?utm_source=app&utm_campaign=installed-app",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
   "orientation": "portrait",
   "background_color": "#000000",
   "theme_color": "#000000",
