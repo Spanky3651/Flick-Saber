@@ -95,6 +95,7 @@ Other free Beat Saber tools by MSploit:
 - **[Playlist Studio](https://spanky3651.github.io/Playlist-Studio/?utm_source=github&utm_campaign=readme-flick-saber)** - Build Beat Saber playlists from BeatLeader and BeatSaver, with your own scores on every map, PP math, and a ready-to-play `.bplist` export.
 - **[HSV Config Generator](https://spanky3651.github.io/HSV-Config-Generator/?utm_source=github&utm_campaign=readme-flick-saber)** - A visual editor and live simulator for HitScoreVisualizer configs, with push-to-Quest over USB.
 - **[ReeSaber Studio](https://spanky3651.github.io/ReeSaber-Studio/?utm_source=github&utm_campaign=readme-flick-saber)** - A visual preset editor for the ReeSabers mod, with a live 3D preview and `.json` / `.reesaber` export.
+- **[Beat Saber Games](https://beatsabergames.com/?utm_source=github&utm_campaign=readme-flick-saber)** - Community Beat Saber games and events.
 
 ---
 
