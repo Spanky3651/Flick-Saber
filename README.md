@@ -29,7 +29,7 @@ The maps are the same ones people play in the headset, downloaded from BeatSaver
 - **Tap the dots.** A swipe in any direction works too.
 - **Leave bombs alone.** Keep that thumb still while they pass.
 - **Chains** count as one swipe. **Arcs** are just for show, and walls only appear in the map view.
-- **Crossovers** start in their real lane, then slide across to their own color's side, so each thumb keeps its own pad.
+- **Crossovers** start in their real lane, then slide across to their own color's side, so each thumb keeps its own pad. To play on the map's real four lanes instead, turn off **Each hand on its own side** in Settings.
 
 Every Perfect scores 115, like a full cut in Beat Saber. Other hits score less, based on timing and direction, so your percentage here won't match your Beat Saber accuracy. Keep a combo going to multiply your score: 2x at 10, 3x at 30 and 4x at 60.
 
@@ -51,7 +51,7 @@ Every Perfect scores 115, like a full cut in Beat Saber. Other hits score less, 
 - **3D arena** - built with three.js, with light towers, lasers and a mirror floor that react to the beat. It lowers its own quality on slower phones, or you can switch it off
 - **Guided calibration** - tap along to 16 clicks, then check that a flashing box lines up with the sound. Bluetooth headphones need this most
 - **Feels like a controller** - separate vibration patterns for hits, perfects, misses and bombs, with a strength setting
-- **Tune it** - swipe distance, direction tolerance, box travel time, song speed and sound delay
+- **Tune it** - swipe distance, direction tolerance, box travel time, song speed and sound delay. There are also switches for hit sounds, full screen and a timing helper for Fewer and Fewest notes
 
 ## Getting started
 
